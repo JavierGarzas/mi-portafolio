@@ -19,16 +19,28 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 					<aside class="portfolio-explorer" aria-label="Explorador de archivos">
 						<strong>Mi portafolio</strong>
 						<ul class="explorer-files" role="list">
-							<li aria-current="true">sobre-mi.txt</li>
-							<li>proyectos.txt</li>
-							<li>experiencia.txt</li>
-							<li>competencias.txt</li>
-							<li>contacto.txt</li>
+							<li>
+								<button type="button" data-file="sobre-mi.txt" aria-current="true">
+									sobre-mi.txt
+								</button>
+							</li>
+							<li>
+								<button type="button" data-file="proyectos.txt">proyectos.txt</button>
+							</li>
+							<li>
+								<button type="button" data-file="experiencia.txt">experiencia.txt</button>
+							</li>
+							<li>
+								<button type="button" data-file="competencias.txt">competencias.txt</button>
+							</li>
+							<li>
+								<button type="button" data-file="contacto.txt">contacto.txt</button>
+							</li>
 						</ul>
 					</aside>
 					<section class="nano-viewer" aria-label="Visor de texto">
 						<div class="nano-bar">sobre-mi.txt</div>
-						<div class="nano-content">
+						<div class="nano-content" data-panel="sobre-mi.txt">
 							<div>
 								<p><strong>Javier Garzas Calero</strong></p>
 								<p>Estudiante de Ingeniería Informática</p>
@@ -46,6 +58,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 							|          |
 							\        /
 							 '------'</pre>
+						</div>
+						<div class="nano-content" data-panel="proyectos.txt" hidden>
+							<p>NTT-BATA · Solucionador de Sokoban · Gestión de datos de Fórmula 1</p>
 						</div>
 					</section>
 				</div>
@@ -248,6 +263,17 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		background: #2363C9;
 		color: #FFFFFF;
 	}
+
+	.explorer-files button {
+		display: block;
+		width: 100%;
+		text-align: left;
+		cursor: pointer;
+	}
+
+	.nano-content[hidden] {
+		display: none;
+	}
 	h1 {
 		font-size: clamp(2.4rem, 6vw, 3.8rem);
 		text-wrap: balance;
@@ -341,3 +367,26 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		}
 	}
 </style>
+
+<script>
+  const title = document.querySelector('#nano-filename');
+  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-file]');
+  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+
+  for (const button of buttons) {
+    button.addEventListener('click', () => {
+      const file = button.dataset.file;
+      if (!file || !title) return;
+
+      title.textContent = file;
+
+      for (const item of buttons) {
+        item.setAttribute('aria-current', String(item === button));
+      }
+
+      for (const panel of panels) {
+        panel.hidden = panel.dataset.panel !== file;
+      }
+    });
+  }
+</script>
