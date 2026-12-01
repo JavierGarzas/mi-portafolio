@@ -1,5 +1,7 @@
 ---
+import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
+import foto from '../content/arco.jpeg';
 import Footer from '../components/Footer.astro';
 import Header from '../components/Header.astro';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
@@ -13,10 +15,19 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<Header />
 		<main class="space-y-20">
-			<section id="inicio">	
-				<h1>Hola, soy <strong>Javier</strong></h1> 
-				<p> desarrollador web apasionado por crear experiencias digitales únicas y funcionales. 
-					Bienvenido a mi portafolio, donde podrás explorar mis proyectos, habilidades y conocimientos en el mundo del desarrollo web.</p>
+			<section id="inicio" class="flex flex-col items-start gap-8 sm:flex-row">
+				<div class="min-w-0 flex-1">	
+					<h1>Hola, soy <strong>Javier</strong></h1> 
+					<p> desarrollador web apasionado por crear experiencias digitales únicas y funcionales. 
+						Bienvenido a mi portafolio, donde podrás explorar mis proyectos, habilidades y conocimientos en el mundo del desarrollo web.</p>
+				</div>
+				<Image
+    				src={foto}
+					alt="Retrato de Javier"
+					width={384}
+					loading="eager"
+					class="mx-auto w-40 shrink-0 sm:mx-0 sm:w-48"
+				/>	
 			</section>
 			
 			<section id="sobre-mi">
