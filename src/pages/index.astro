@@ -13,7 +13,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image={foto} />
 	</head>
 	<body>
-		<div class="portfolio-titlebar">Portafolio de Javier</div>
+		<div class="portfolio-window">
+			<div class="portfolio-titlebar">Portafolio de Javier</div>
+		</div>
 		<Header />
 		<main class="space-y-16 sm:space-y-20 lg:space-y-0">
 			<section id="inicio" class="flex flex-col items-start gap-8 sm:flex-row">
@@ -132,13 +134,21 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 </html>
 
 <style>
+	.portfolio-window {
+		width: min(76rem, calc(100% - 2rem));
+		margin: 1rem auto;
+		padding: 3px;
+		background: #ECE9D8;
+		border: 2px solid;
+		border-color: #FFFFFF #858276 #858276 #FFFFFF;
+	}
 	.portfolio-titlebar {
-	background: #2363C9;
-	color: #fff;
-	padding: 0.4rem 0.75rem;
-	font: bold 0.875rem/1.4 Tahoma, Verdana, sans-serif;
-	border: 1px solid #16458F;
-	box-shadow: inset 1px 1px 0 #75A4EE;
+		background: #2363C9;
+		color: #fff;
+		padding: 0.4rem 0.75rem;
+		font: bold 0.875rem/1.4 Tahoma, Verdana, sans-serif;
+		border: 1px solid #16458F;
+		box-shadow: inset 1px 1px 0 #75A4EE;
 	}
 	h1 {
 		font-size: clamp(2.4rem, 6vw, 3.8rem);
