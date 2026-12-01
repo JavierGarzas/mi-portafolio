@@ -15,28 +15,40 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<div class="portfolio-window">
 			<div class="portfolio-titlebar">Portafolio de Javier</div>
-			<section class="nano-viewer" aria-label="Visor de texto">
-				<div class="nano-bar">sobre-mi.txt</div>
-				<div class="nano-content">
-					<div>
-						<p><strong>Javier Garzas Calero</strong></p>
-						<p>Estudiante de Ingeniería Informática</p>
-					</div>
+				<div class="portfolio-workspace">
+					<aside class="portfolio-explorer" aria-label="Explorador de archivos">
+						<strong>Mi portafolio</strong>
+						<ul class="explorer-files" role="list">
+							<li aria-current="true">sobre-mi.txt</li>
+							<li>proyectos.txt</li>
+							<li>experiencia.txt</li>
+							<li>competencias.txt</li>
+							<li>contacto.txt</li>
+						</ul>
+					</aside>
+					<section class="nano-viewer" aria-label="Visor de texto">
+						<div class="nano-bar">sobre-mi.txt</div>
+						<div class="nano-content">
+							<div>
+								<p><strong>Javier Garzas Calero</strong></p>
+								<p>Estudiante de Ingeniería Informática</p>
+							</div>
 
-					<pre class="nano-guitar" aria-hidden="true">
-						  .----.
-						  |o  o|
-					      |o  o|
-						  '||||'
-						   ||||
-						   ||||
-						 .-||||-.
-						/   ()   \
-					   |          |
-						\        /
-						 '------'</pre>
+							<pre class="nano-guitar" aria-hidden="true">
+								.----.
+								|o  o|
+								|o  o|
+								'||||'
+								||||
+								||||
+								.-||||-.
+							/   ()   \
+							|          |
+							\        /
+							 '------'</pre>
+						</div>
+					</section>
 				</div>
-			</section>
 		</div>
 		<Header />
 		<main class="space-y-16 sm:space-y-20 lg:space-y-0">
@@ -172,8 +184,25 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		border: 1px solid #16458F;
 		box-shadow: inset 1px 1px 0 #75A4EE;
 	}
-	.nano-viewer {
+	.portfolio-workspace {
+		display: grid;
+		gap: 3px;
 		margin-top: 3px;
+	}
+
+	.portfolio-explorer {
+		padding: 0.75rem;
+		background: #DCE9FA;
+		color: #152852;
+		font-family: Tahoma, Verdana, sans-serif;
+	}
+
+	@media (min-width: 700px) {
+		.portfolio-workspace {
+		grid-template-columns: 13rem minmax(0, 1fr);
+		}
+	}
+	.nano-viewer {
 		background: #E7EDF5;
 		color: #152852;
 		font-family: Consolas, "Courier New", monospace;
@@ -204,6 +233,20 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		padding: 0;
 		font: inherit;
 		line-height: 1.05;
+	}
+	.explorer-files {
+		margin: 0.5rem 0 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	.explorer-files li {
+		padding: 0.25rem 0.5rem;
+	}
+
+	.explorer-files [aria-current="true"] {
+		background: #2363C9;
+		color: #FFFFFF;
 	}
 	h1 {
 		font-size: clamp(2.4rem, 6vw, 3.8rem);
