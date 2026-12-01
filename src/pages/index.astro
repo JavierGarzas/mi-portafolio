@@ -17,7 +17,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			<div class="portfolio-titlebar">Portafolio de Javier</div>
 				<div class="portfolio-workspace">
 					<aside class="portfolio-explorer" aria-label="Explorador de archivos">
-						<strong>Mi portafolio</strong>
+						<strong class="explorer-heading">
+							<span class="folder-icon" aria-hidden="true"></span>
+							Mi portafolio
+						</strong>
 						<ul class="explorer-files" role="list">
 							<li>
 								<button type="button" data-file="sobre-mi.txt" aria-current="true">
@@ -39,7 +42,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 						</ul>
 					</aside>
 					<section class="nano-viewer" aria-label="Visor de texto">
-						<div class="nano-bar">sobre-mi.txt</div>
+						<div class="nano-bar" id="nano-filename" aria-live="polite">sobre-mi.txt</div>
 						<div class="nano-content" data-panel="sobre-mi.txt">
 							<div>
 								<p><strong>Javier Garzas Calero</strong></p>
@@ -63,18 +66,18 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 							<p>NTT-BATA · Solucionador de Sokoban · Gestión de datos de Fórmula 1</p>
 						</div>
 						<div class="nano-content" data-panel="experiencia.txt" hidden>
-						<div>
-							<p>Labores agrícolas durante campañas de verano.</p>
-							<p>Tareas de operario y peón en fábrica.</p>
-						</div>
+							<div>
+								<p>Labores agrícolas durante campañas de verano.</p>
+								<p>Tareas de operario y peón en fábrica.</p>
+							</div>
 						</div>
 
 						<div class="nano-content" data-panel="competencias.txt" hidden>
-						<div>
-							<p><strong>Programación:</strong> Java, Python, C++ y Visual Basic .NET</p>
-							<p><strong>Web:</strong> HTML, CSS, JavaScript, Astro y Tailwind CSS</p>
-							<p><strong>Datos y herramientas:</strong> SQL, MySQL, Git y GitHub</p>
-						</div>
+							<div>
+								<p><strong>Programación:</strong> Java, Python, C++ y Visual Basic .NET</p>
+								<p><strong>Web:</strong> HTML, CSS, JavaScript, Astro y Tailwind CSS</p>
+								<p><strong>Datos y herramientas:</strong> SQL, MySQL, Git y GitHub</p>
+							</div>
 						</div>
 
 						<div class="nano-content" data-panel="contacto.txt" hidden>
@@ -274,6 +277,10 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		color: #152852;
 		text-decoration: underline;
 	}
+
+	.nano-content[hidden] {
+		display: none;
+	}
 	.explorer-files {
 		margin: 0.5rem 0 0;
 		padding: 0;
@@ -296,8 +303,51 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		cursor: pointer;
 	}
 
-	.nano-content[hidden] {
-		display: none;
+	@media (max-width: 699px) {
+		.explorer-files {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.25rem;
+		}
+
+		.explorer-files li {
+			padding: 0;
+		}
+
+		.explorer-files button {
+			min-height: 44px;
+			padding: 0.25rem 0.4rem;
+			font-size: 0.875rem;
+			overflow-wrap: anywhere;
+		}
+	}
+
+	.explorer-heading {
+		display: flex;
+		align-items: center;
+		gap: 0.5rem;
+	}
+
+	.folder-icon {
+		position: relative;
+		width: 1.2rem;
+		height: 0.85rem;
+		background: #FFD567;
+		border: 1px solid #8B6417;
+		border-radius: 2px;
+	}
+
+	.folder-icon::before {
+		content: "";
+		position: absolute;
+		top: -0.3rem;
+		left: 0;
+		width: 0.55rem;
+		height: 0.3rem;
+		background: #FFE491;
+		border: 1px solid #8B6417;
+		border-bottom: 0;
+		border-radius: 2px 2px 0 0;
 	}
 	h1 {
 		font-size: clamp(2.4rem, 6vw, 3.8rem);
