@@ -14,7 +14,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	</head>
 	<body>
 		<Header />
-		<main class="space-y-16 sm:space-y-20">
+		<main class="space-y-16 sm:space-y-20 lg:space-y-0">
 			<section id="inicio" class="flex flex-col items-start gap-8 sm:flex-row">
 				<div class="min-w-0 flex-1">
 					<h1>Javier Garzás Calero</h1>
@@ -156,7 +156,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 	.entries > li {
 		background: var(--surface);
-		border-block-start: 1px solid rgb(var(--border));
+		border-block-start: 1px solid var(--border);
 		color: var(--text-muted);
 		padding: 1rem;
 	}
@@ -178,5 +178,49 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 	.skills dt {
 		font-weight: 700;
+	}
+
+	@media (min-width: 64rem) {
+		:global(html) {
+			--portfolio-header-height: 3.75rem;
+			scroll-padding-block-start: var(--portfolio-header-height);
+		}
+
+		main {
+			padding-block: 0;
+		}
+
+		main > section {
+			min-block-size: calc(100dvh - var(--portfolio-header-height));
+			padding-block: clamp(2rem, 4vh, 3rem);
+		}
+
+		main > section + section {
+			border-block-start: 1px solid var(--border);
+		}
+
+		main > section:not(#inicio) {
+			display: grid;
+			align-content: center;
+		}
+
+		#inicio {
+			align-items: center;
+		}
+
+		#contacto > a {
+			justify-self: start;
+		}
+	}
+
+	@media (min-width: 64rem) and (prefers-reduced-motion: no-preference) {
+		:global(html) {
+			scroll-behavior: smooth;
+			scroll-snap-type: y proximity;
+		}
+
+		main > section {
+			scroll-snap-align: start;
+		}
 	}
 </style>

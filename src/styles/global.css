@@ -28,7 +28,7 @@ body {
 	margin: 0;
 	padding: 0;
 	text-align: left;
-	background: linear-gradient(var(--page-bg)) no-repeat;
+	background: var(--page-bg);
 	word-wrap: break-word;
 	overflow-wrap: break-word;
 	color: var(--text);

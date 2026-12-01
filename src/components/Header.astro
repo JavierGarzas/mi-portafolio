@@ -8,6 +8,7 @@ const home = Astro.url.pathname === base ? '' : base;
 		<a href={`${home}#inicio`}>Inicio</a>
 		<a href={`${home}#sobre-mi`}>Sobre mí</a>
 		<a href={`${home}#proyectos`}>Proyectos</a>
+		<a href={`${home}#Formacion`}>Formación</a>
 		<a href={`${home}#experiencia`}>Experiencia</a>
 		<a href={`${home}#competencias`}>Competencias</a>
 		<a href={`${home}#contacto`}>Contacto</a>
@@ -17,7 +18,7 @@ const home = Astro.url.pathname === base ? '' : base;
 <style>
 	header {
 		background: var(--surface);
-		border-bottom: 1px solid rgb(var(--border));
+		border-bottom: 1px solid var(--border);
 		padding: 0.5rem 1rem;
 	}
 
@@ -41,5 +42,16 @@ const home = Astro.url.pathname === base ? '' : base;
 	nav a:focus-visible {
 		text-decoration: underline;
 		text-underline-offset: 0.2em;
+	}
+
+	@media (min-width: 64rem) {
+		header {
+			position: sticky;
+			inset-block-start: 0;
+			z-index: 10;
+			display: grid;
+			align-items: center;
+			min-block-size: var(--portfolio-header-height, 3.75rem);
+		}
 	}
 </style>
