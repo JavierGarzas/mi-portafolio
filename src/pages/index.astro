@@ -15,6 +15,28 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	<body>
 		<div class="portfolio-window">
 			<div class="portfolio-titlebar">Portafolio de Javier</div>
+			<section class="nano-viewer" aria-label="Visor de texto">
+				<div class="nano-bar">sobre-mi.txt</div>
+				<div class="nano-content">
+					<div>
+						<p><strong>Javier Garzas Calero</strong></p>
+						<p>Estudiante de Ingeniería Informática</p>
+					</div>
+
+					<pre class="nano-guitar" aria-hidden="true">
+						  .----.
+						  |o  o|
+					      |o  o|
+						  '||||'
+						   ||||
+						   ||||
+						 .-||||-.
+						/   ()   \
+					   |          |
+						\        /
+						 '------'</pre>
+				</div>
+			</section>
 		</div>
 		<Header />
 		<main class="space-y-16 sm:space-y-20 lg:space-y-0">
@@ -149,6 +171,39 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		font: bold 0.875rem/1.4 Tahoma, Verdana, sans-serif;
 		border: 1px solid #16458F;
 		box-shadow: inset 1px 1px 0 #75A4EE;
+	}
+	.nano-viewer {
+		margin-top: 3px;
+		background: #E7EDF5;
+		color: #152852;
+		font-family: Consolas, "Courier New", monospace;
+	}
+
+	.nano-bar {
+		padding: 0.25rem 0.75rem;
+		background: #355C89;
+		color: #FFFFFF;
+		font-weight: bold;
+	}
+
+	.nano-content {
+		padding: 1rem;
+		display: flex;
+		align-items: center;
+		justify-content: space-between;
+		flex-wrap: wrap;
+		gap: 1rem;
+	}
+
+	.nano-content p {
+		margin: 0;
+	}
+
+	.nano-guitar {
+		margin: 0;
+		padding: 0;
+		font: inherit;
+		line-height: 1.05;
 	}
 	h1 {
 		font-size: clamp(2.4rem, 6vw, 3.8rem);
