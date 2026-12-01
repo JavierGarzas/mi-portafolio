@@ -4,6 +4,8 @@
   License MIT: https://github.com/HermanMartinus/bearblog/blob/master/LICENSE.md
  */
 
+@import "tailwindcss";
+
 :root {
 	--accent: #2337ff;
 	--accent-dark: #000d8a;
@@ -17,6 +19,8 @@
 		0 16px 32px rgba(var(--gray), 33%);
 }
 body {
+	display: flex;
+	justify-content: center;
 	font-family: var(--font-atkinson);
 	margin: 0;
 	padding: 0;

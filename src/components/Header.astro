@@ -3,15 +3,17 @@ import { SITE_TITLE } from '../consts';
 import HeaderLink from './HeaderLink.astro';
 ---
 
-<header>
-	<nav>
+<header class="flex justify-between items-center p-4 bg-white shadow-md">
+	<img src="/content/arco.jpeg" alt="Logo" class="h-16 w-auto" />
+	<nav class="flex flex-row items-center space-x-4">
 		<h2>
 			<a href="/">{SITE_TITLE}</a>
 		</h2>
 		<div class="internal-links">
 			<HeaderLink href="/">Home</HeaderLink>
-			<HeaderLink href="/blog">Blog</HeaderLink>
 			<HeaderLink href="/about">About</HeaderLink>
+			<HeaderLink href="/proyects">Proyects</HeaderLink>
+			<HeaderLink href="/Contact">Contact</HeaderLink>
 		</div>
 		<div class="social-links">
 			<a href="https://m.webtoo.ls/@astro" target="_blank">
