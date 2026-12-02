@@ -51,7 +51,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 									<p><strong>Javier Garzas Calero</strong></p>
 									<p>Estudiante de Ingeniería Informática</p>
 								</div>
-									<p><strong>Idiomas:</strong> inglés B1 (Trinity), italiano A2 y francés básico.</p>
+									<p data-caret-end><strong>Idiomas:</strong> inglés B1 (Trinity), italiano A2 y francés básico.</p>
 								</div>
 
 							<pre class="nano-guitar" aria-hidden="true">
@@ -96,7 +96,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 										Aplicación de escritorio de segundo curso para gestionar pilotos,
 										escuderías y países.
 									</p>
-									<p>Visual Basic .NET, Windows Forms y MySQL</p>
+									<p data-caret-end>Visual Basic .NET, Windows Forms y MySQL</p>
 								</li>
 							</ul>
 						</div>
@@ -111,14 +111,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 								<div>
 									<p><strong>Movilidad Erasmus</strong></p>
-									<p>Università degli Studi di Padova, Italia. 2025–2026.</p>
+									<p data-caret-end>Università degli Studi di Padova, Italia. 2025–2026.</p>
 								</div>
 							</div>
 						</div>
 						<div class="nano-content" data-panel="experiencia.txt" hidden>
 							<div>
 								<p>Labores agrícolas durante campañas de verano.</p>
-								<p>Tareas de operario y peón en fábrica.</p>
+								<p data-caret-end>Tareas de operario y peón en fábrica.</p>
 							</div>
 						</div>
 
@@ -126,12 +126,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 							<div>
 								<p><strong>Programación:</strong> Java, Python, C++ y Visual Basic .NET</p>
 								<p><strong>Web:</strong> HTML, CSS, JavaScript, Astro y Tailwind CSS</p>
-								<p><strong>Datos y herramientas:</strong> SQL, MySQL, Git y GitHub</p>
+								<p data-caret-end><strong>Datos y herramientas:</strong> SQL, MySQL, Git y GitHub</p>
 							</div>
 						</div>
 
 						<div class="nano-content" data-panel="contacto.txt" hidden>
-							<p>GitHub: <a href="https://github.com/JavierGarzas">JavierGarzas</a></p>
+							<p data-caret-end>GitHub: <a href="https://github.com/JavierGarzas">JavierGarzas</a></p>
 						</div>
 						<div class="nano-bar nano-actions">
 							<button type="button" id="nano-open-help" aria-haspopup="dialog" aria-keyshortcuts="G" aria-label="Ayuda">
@@ -259,6 +259,27 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 	.nano-content p {
 		margin: 0;
+	}
+
+	.nano-content:not([hidden]) [data-caret-end]::after {
+		content: "";
+		display: block;
+		inline-size: 2px;
+		block-size: 1em;
+		margin-block-start: 0.2em;
+		background: currentColor;
+	}
+
+	@media (prefers-reduced-motion: no-preference) {
+		.nano-content:not([hidden]) [data-caret-end]::after {
+			animation: nano-caret-blink 1s step-end 4;
+		}
+	}
+
+	@keyframes nano-caret-blink {
+		50% {
+			opacity: 0;
+		}
 	}
 
 	.nano-guitar {
