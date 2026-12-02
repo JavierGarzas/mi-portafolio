@@ -10,9 +10,19 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image={foto} />
 	</head>
 	<body>
-		<div class="portfolio-window">
-			<div class="portfolio-titlebar">Portafolio de Javier</div>
-				<div class="portfolio-workspace">
+		<div class="portfolio-window" id="portfolio-window">
+			<div class="portfolio-titlebar">
+				<span class="portfolio-title">Portafolio de Javier</span>
+				<div class="window-controls" role="group" aria-label="Controles de la ventana">
+					<button type="button" class="window-control window-control--minimize" id="portfolio-minimize"
+						aria-controls="portfolio-workspace" aria-expanded="true" aria-label="Minimizar ventana" title="Minimizar ventana"></button>
+					<button type="button" class="window-control window-control--maximize" id="portfolio-maximize"
+						aria-controls="portfolio-window" aria-label="Maximizar ventana" title="Maximizar ventana"></button>
+					<button type="button" class="window-control window-control--close" id="portfolio-close"
+						aria-controls="portfolio-window" aria-label="Cerrar ventana" title="Cerrar ventana"></button>
+				</div>
+			</div>
+				<div class="portfolio-workspace" id="portfolio-workspace">
 					<aside class="portfolio-explorer" aria-label="Explorador de archivos">
 						<details class="explorer-folder" open>
 							<summary class="explorer-heading">
@@ -170,6 +180,9 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 					</section>
 				</div>
 		</div>
+		<button type="button" class="portfolio-reopen" id="portfolio-reopen" aria-controls="portfolio-window" hidden>
+			Abrir portafolio
+		</button>
 	</body>
 </html>
 
@@ -198,15 +211,165 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		box-shadow: inset 0 0 0 1px var(--frame-edge), 0 6px 18px #15285233;
 	}
 	.portfolio-titlebar {
+		position: relative;
 		background: linear-gradient(#1474F1, #0050D9 55%, #0046BA);
 		color: #fff;
-		padding: 0.4rem 0.75rem;
+		padding: 0.4rem 5.75rem;
 		font: bold 1.2rem/1.3 Tahoma, Verdana, sans-serif;
 		text-align: center;
 		border: 1px solid #16458F;
 		border-radius: 7px 7px 0 0;
 		box-shadow: inset 1px 1px 0 #75A4EE;
 	}
+	.window-controls {
+		position: absolute;
+		inset-block-start: 50%;
+		inset-inline-end: 0.45rem;
+		translate: 0 -50%;
+		display: flex;
+		flex: none;
+		gap: 0.2rem;
+	}
+
+	.window-control {
+		position: relative;
+		inline-size: 1.55rem;
+		block-size: 1.5rem;
+		color: #FFFFFF;
+		background: linear-gradient(#6BA7F6, #205BC9 62%, #1549A7);
+		border: 1px solid #E1EDFF;
+		border-radius: 3px;
+		box-shadow: inset 1px 1px #ADD5FF, inset -1px -1px #15408D;
+		cursor: pointer;
+	}
+
+	.window-control:hover {
+		filter: brightness(1.12);
+	}
+
+	.window-control:active {
+		filter: brightness(0.9);
+	}
+
+	.window-control:focus-visible {
+		outline: 2px solid #FFFFFF;
+		outline-offset: 2px;
+	}
+
+	.window-control--minimize::before,
+	.window-control--maximize::before,
+	.window-control--close::before,
+	.window-control--close::after {
+		content: "";
+		position: absolute;
+		inset-inline-start: 50%;
+		inset-block-start: 50%;
+		translate: -50% -50%;
+	}
+
+	.window-control--minimize::before {
+		inset-block-start: auto;
+		inset-block-end: 0.28rem;
+		translate: -50% 0;
+		inline-size: 0.55rem;
+		block-size: 2px;
+		background: currentColor;
+	}
+
+	.window-control--maximize::before {
+		inline-size: 0.64rem;
+		block-size: 0.64rem;
+		border: 1px solid currentColor;
+		border-block-start-width: 2px;
+	}
+
+	.portfolio-window.is-maximized .window-control--maximize::before {
+		z-index: 1;
+		inline-size: 0.49rem;
+		block-size: 0.49rem;
+		inset-inline-start: 44%;
+		inset-block-start: 58%;
+		background: #2257B9;
+	}
+
+	.portfolio-window.is-maximized .window-control--maximize::after {
+		content: "";
+		position: absolute;
+		inline-size: 0.49rem;
+		block-size: 0.49rem;
+		inset-inline-start: 57%;
+		inset-block-start: 42%;
+		translate: -50% -50%;
+		border: 1px solid currentColor;
+	}
+
+	.window-control--close {
+		background: linear-gradient(#F58D55, #DF4C24 63%, #A52B18);
+		box-shadow: inset 1px 1px #FFBA8C, inset -1px -1px #9F321A;
+	}
+
+	.window-control--close::before,
+	.window-control--close::after {
+		inline-size: 0.72rem;
+		block-size: 2px;
+		background: currentColor;
+		rotate: 45deg;
+	}
+
+	.window-control--close::after {
+		rotate: -45deg;
+	}
+
+	.portfolio-window.is-maximized {
+		width: calc(100% - 1rem);
+		margin: 0.5rem auto;
+	}
+
+	.portfolio-window.is-maximized:has(.portfolio-workspace:not([hidden])) {
+		display: flex;
+		flex-direction: column;
+		min-block-size: calc(100dvh - 1rem);
+	}
+
+	.portfolio-window.is-maximized .portfolio-workspace {
+		flex: 1;
+	}
+
+	.portfolio-reopen {
+		display: block;
+		margin: clamp(1rem, 6vh, 4rem) auto;
+		padding: 0.45rem 0.85rem;
+		color: #FFFFFF;
+		background: #2363C9;
+		border: 1px solid #16458F;
+		border-radius: 4px;
+		box-shadow: inset 1px 1px #75A4EE;
+		font: bold 1rem/1.3 Tahoma, Verdana, sans-serif;
+		cursor: pointer;
+	}
+
+	.portfolio-reopen:focus-visible {
+		outline: 2px solid #16458F;
+		outline-offset: 3px;
+	}
+
+	@media (max-width: 460px) {
+		.portfolio-titlebar {
+			display: flex;
+			align-items: center;
+			justify-content: space-between;
+			gap: 0.45rem;
+			padding-inline: 0.5rem;
+			text-align: left;
+			font-size: 1rem;
+		}
+
+		.window-controls {
+			position: static;
+			translate: none;
+		}
+	}
+
 	.portfolio-workspace {
 		display: grid;
 		margin: var(--backing-gap) var(--backing-gap) 0;
@@ -272,7 +435,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 	@media (prefers-reduced-motion: no-preference) {
 		.nano-content:not([hidden]) [data-caret-end]::after {
-			animation: nano-caret-blink 1s step-end 4;
+			animation: nano-caret-blink 1s step-end infinite;
 		}
 	}
 
@@ -550,6 +713,46 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 </style>
 
 <script>
+	const portfolioWindow = document.querySelector<HTMLElement>('#portfolio-window');
+	const workspace = document.querySelector<HTMLElement>('#portfolio-workspace');
+	const minimize = document.querySelector<HTMLButtonElement>('#portfolio-minimize');
+	const maximize = document.querySelector<HTMLButtonElement>('#portfolio-maximize');
+	const close = document.querySelector<HTMLButtonElement>('#portfolio-close');
+	const reopen = document.querySelector<HTMLButtonElement>('#portfolio-reopen');
+
+	if (portfolioWindow && workspace && minimize && maximize && close && reopen) {
+		const setMinimized = (minimized: boolean) => {
+			workspace.hidden = minimized;
+			minimize.setAttribute('aria-expanded', String(!minimized));
+			const label = minimized ? 'Restaurar ventana' : 'Minimizar ventana';
+			minimize.setAttribute('aria-label', label);
+			minimize.title = label;
+		};
+
+		minimize.addEventListener('click', () => setMinimized(!workspace.hidden));
+
+		maximize.addEventListener('click', () => {
+			const maximized = portfolioWindow.classList.toggle('is-maximized');
+			setMinimized(false);
+			const label = maximized ? 'Restaurar tamaño' : 'Maximizar ventana';
+			maximize.setAttribute('aria-label', label);
+			maximize.title = label;
+		});
+
+		close.addEventListener('click', () => {
+			portfolioWindow.hidden = true;
+			reopen.hidden = false;
+			reopen.focus();
+		});
+
+		reopen.addEventListener('click', () => {
+			portfolioWindow.hidden = false;
+			reopen.hidden = true;
+			setMinimized(false);
+			minimize.focus();
+		});
+	}
+
 	const title = document.querySelector('#nano-filename');
 	const buttons = [...document.querySelectorAll<HTMLButtonElement>('[data-file]')];
 	const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
