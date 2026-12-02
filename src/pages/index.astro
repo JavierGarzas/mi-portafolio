@@ -175,25 +175,40 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 <style>
 	.portfolio-window {
-		width: min(76rem, calc(100% - 2rem));
-		margin: 1rem auto;
-		padding: 3px;
-		background: #ECE9D8;
-		border: 2px solid;
-		border-color: #FFFFFF #858276 #858276 #FFFFFF;
+		--frame-beige: #ECE9D8;
+		--frame-light: #FFFFFF;
+		--frame-dark: #858276;
+		--frame-edge: #C4C0B4;
+
+		--backing-gap: clamp(4px, 0.55vw, 7px);
+
+		width: calc(min(76rem, 100% - 2rem) + var(--backing-gap) * 2);
+		margin: clamp(1rem, 6vh, 4rem) auto;
+		padding-block-end: var(--backing-gap);
+		background: #DAD6C9;
+		border-radius: 7px 7px 4px 4px;
+		box-shadow: inset 0 0 0 1px var(--frame-edge), 0 6px 18px #15285233;
 	}
 	.portfolio-titlebar {
-		background: #2363C9;
+		background: linear-gradient(#1474F1, #0050D9 55%, #0046BA);
 		color: #fff;
 		padding: 0.4rem 0.75rem;
-		font: bold 0.875rem/1.4 Tahoma, Verdana, sans-serif;
+		font: bold 1.125rem/1.4 Tahoma, Verdana, sans-serif;
+		text-align: center;
 		border: 1px solid #16458F;
+		border-radius: 7px 7px 0 0;
 		box-shadow: inset 1px 1px 0 #75A4EE;
 	}
 	.portfolio-workspace {
 		display: grid;
+		margin: var(--backing-gap) var(--backing-gap) 0;
 		gap: 3px;
-		margin-top: 3px;
+		padding: 4px;
+		background: var(--frame-beige);
+		border: 1px solid;
+		border-color: var(--frame-light) var(--frame-dark) var(--frame-dark) var(--frame-light);
+		border-radius: 3px;
+		box-shadow: inset 0 0 0 1px var(--frame-edge);
 	}
 
 	.portfolio-explorer {
@@ -276,6 +291,12 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	@media (max-width: 699px) {
+		.nano-guitar {
+			max-inline-size: 100%;
+			overflow-x: auto;
+			tab-size: 2;
+		}
+
 		.explorer-files {
 			display: grid;
 			grid-template-columns: repeat(2, minmax(0, 1fr));
@@ -325,19 +346,11 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
   		background: #D7E3F3;
 	}
 
-	.portfolio-window {
-		margin-block: clamp(1rem, 6vh, 4rem);
-		box-shadow: 0 6px 18px #15285233;
-	}
-
-	.portfolio-titlebar {
-		background: linear-gradient(#3682ED, #2363C9 55%, #16499A);
-	}
-
 	.portfolio-explorer,
 	.nano-viewer {
-		border: 1px solid #8799AE;
-		box-shadow: inset 1px 1px 0 #FFFFFF;
+		border: 1px solid;
+		border-color: var(--frame-dark) var(--frame-light) var(--frame-light) var(--frame-dark);
+		outline: 1px solid var(--frame-edge);
 	}
 
 	.nano-viewer {
@@ -380,12 +393,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 	body {
 		background: #ECEADE;
-	}
-
-	.portfolio-titlebar {
-		background: linear-gradient(#1474F1, #0050D9 55%, #0046BA);
-		text-align: center;
-		font-size: 1.125rem;
 	}
 
 	.portfolio-explorer {
