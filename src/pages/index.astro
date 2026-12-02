@@ -14,35 +14,37 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 			<div class="portfolio-titlebar">Portafolio de Javier</div>
 				<div class="portfolio-workspace">
 					<aside class="portfolio-explorer" aria-label="Explorador de archivos">
-						<strong class="explorer-heading">
-							<span class="folder-icon" aria-hidden="true"></span>
-							Mi portafolio
-						</strong>
-						<ul class="explorer-files" role="list">
-							<li>
-								<button type="button" data-file="sobre-mi.txt" aria-current="true">
-									sobre-mi.txt
-								</button>
-							</li>
-							<li>
-								<button type="button" data-file="proyectos.txt">proyectos.txt</button>
-							</li>
-							<li>
-								<button type="button" data-file="formacion.txt">formacion.txt</button>
-							</li>
-							<li>
-								<button type="button" data-file="experiencia.txt">experiencia.txt</button>
-							</li>
-							<li>
-								<button type="button" data-file="competencias.txt">competencias.txt</button>
-							</li>
-							<li>
-								<button type="button" data-file="contacto.txt">contacto.txt</button>
-							</li>
-						</ul>
+						<details class="explorer-folder" open>
+							<summary class="explorer-heading">
+								<span class="folder-icon" aria-hidden="true"></span>
+								Mi portafolio
+							</summary>
+							<ul class="explorer-files" role="list">
+								<li>
+									<button type="button" data-file="sobre-mi.txt" aria-current="true">
+										Sobre-mi.txt
+									</button>
+								</li>
+								<li>
+									<button type="button" data-file="proyectos.txt">Proyectos.txt</button>
+								</li>
+								<li>
+									<button type="button" data-file="formacion.txt">Formacion.txt</button>
+								</li>
+								<li>
+									<button type="button" data-file="experiencia.txt">Experiencia.txt</button>
+								</li>
+								<li>
+									<button type="button" data-file="competencias.txt">Competencias.txt</button>
+								</li>
+								<li>
+									<button type="button" data-file="contacto.txt">Contacto.txt</button>
+								</li>
+							</ul>
+						</details>
 					</aside>
-					<section class="nano-viewer" aria-label="Visor de texto">
-						<div class="nano-bar" id="nano-filename" aria-live="polite">sobre-mi.txt</div>
+					<section class="nano-viewer" aria-label="Visor de texto" tabindex="0">
+						<div class="nano-bar" id="nano-filename" aria-live="polite">Sobre-mi.txt</div>
 						<div class="nano-content" data-panel="sobre-mi.txt">
 							<div class="grid min-w-0 grow basis-72 gap-3">
 								<div>
@@ -131,7 +133,40 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 						<div class="nano-content" data-panel="contacto.txt" hidden>
 							<p>GitHub: <a href="https://github.com/JavierGarzas">JavierGarzas</a></p>
 						</div>
-						<div class="nano-bar">Solo lectura</div>
+						<div class="nano-bar nano-actions">
+							<button type="button" id="nano-open-help" aria-haspopup="dialog" aria-keyshortcuts="G">
+								<kbd>G</kbd> Ayuda
+							</button>
+							<button type="button" id="nano-open-search" aria-haspopup="dialog" aria-keyshortcuts="W">
+								<kbd>W</kbd> Buscar
+							</button>
+							<button type="button" id="nano-exit" aria-keyshortcuts="X">
+								<kbd>X</kbd> Salir
+							</button>
+						</div>
+
+						<dialog class="nano-dialog" id="nano-help" aria-labelledby="nano-help-title">
+							<strong id="nano-help-title">Ayuda del visor</strong>
+							<p>Selecciona un archivo en el explorador para abrirlo.</p>
+							<p>Usa Tab para moverte, Enter para abrir y Esc para cerrar esta ayuda.</p>
+							<form method="dialog">
+								<button>Cerrar</button>
+							</form>
+						</dialog>
+						<dialog class="nano-dialog" id="nano-search" aria-labelledby="nano-search-title">
+							<strong id="nano-search-title">Buscar en el archivo abierto</strong>
+
+							<label>
+								Texto a buscar
+								<input id="nano-search-input" type="search" autocomplete="off" />
+							</label>
+
+							<p id="nano-search-result" role="status"></p>
+
+							<form method="dialog">
+								<button>Cerrar</button>
+							</form>
+							</dialog>
 					</section>
 				</div>
 		</div>
@@ -343,27 +378,217 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		outline: 2px solid #152852;
 		outline-offset: 2px;
 	}
+	body {
+		background: #ECEADE;
+	}
+
+	.portfolio-titlebar {
+		background: linear-gradient(#1474F1, #0050D9 55%, #0046BA);
+		text-align: center;
+		font-size: 1.125rem;
+	}
+
+	.portfolio-explorer {
+		background: #D1E5FC;
+		color: #141A22;
+		font: 0.9375rem/1.35 Tahoma, Verdana, sans-serif;
+	}
+
+	.explorer-heading {
+		list-style: none;
+		cursor: pointer;
+		font-weight: bold;
+	}
+
+	.explorer-heading::-webkit-details-marker {
+		
+	}
+
+	.explorer-heading::before {
+		content: "";
+		border-block: 0.28rem solid transparent;
+		border-left: 0.42rem solid currentColor;
+	}
+
+	.explorer-folder[open] > .explorer-heading::before {
+		
+	}
+
+	.explorer-files [aria-current="true"] {
+		background: #0049E0;
+		color: #FFFFFF;
+	}
+
+	.explorer-files button::before {
+		flex-basis: 0.9rem;
+		height: 1.1rem;
+		border: 1px solid #30343B;
+		border-radius: 0;
+		background:
+			repeating-linear-gradient(#959DA7 0 1px, transparent 1px 3px)
+			center 70% / 0.52rem 0.5rem no-repeat,
+			#FFFFFF;
+		clip-path: polygon(0 0, 65% 0, 100% 28%, 100% 100%, 0 100%);
+	}
+
+	.nano-viewer {
+		background: #DAE5F4;
+		color: #101F55;
+		font-family: "Lucida Console", Consolas, monospace;
+		font-size: 0.9375rem;
+	}
+
+	.nano-bar {
+		background: #366197;
+	}
+
+	[data-panel="sobre-mi.txt"] p:first-child strong {
+		font-size: clamp(1.125rem, 2.1vw, 1.625rem);
+	}
+
+	.nano-actions,
+	.nano-dialog button {
+		text-decoration: underline;
+	}
+
+	.nano-actions button,
+	.nano-dialog button {
+		cursor: pointer;
+	}
+
+	.nano-dialog {
+		max-width: min(26rem, calc(100% - 2rem));
+		margin: auto;
+		padding: 1rem;
+		border: 2px solid #8799AE;
+		background: #DAE5F4;
+		color: #101F55;
+	}
+
+	.nano-actions {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.5rem;
+		text-decoration: none;
+	}
+
+	.nano-actions button {
+		display: flex;
+		align-items: center;
+		justify-self: start;
+		gap: 0.4rem;
+	}
+
+	.nano-actions kbd {
+		padding: 0 0.25rem;
+		background: #E7EDF5;
+		color: #101F55;
+		font: inherit;
+	}
+
+	.nano-actions button:focus-visible {
+		outline: 1px dashed #FFFFFF;
+		outline-offset: 3px;
+	}
+
+	.nano-dialog input {
+		display: block;
+		width: 100%;
+		margin: 0.35rem 0;
+		padding: 0.3rem 0.5rem;
+		border: 1px solid #8799AE;
+		background: #FFFFFF;
+		color: inherit;
+	}
 </style>
 
 <script>
-  const title = document.querySelector('#nano-filename');
-  const buttons = document.querySelectorAll<HTMLButtonElement>('[data-file]');
-  const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+	const title = document.querySelector('#nano-filename');
+	const buttons = document.querySelectorAll<HTMLButtonElement>('[data-file]');
+	const panels = document.querySelectorAll<HTMLElement>('[data-panel]');
+	const viewer = document.querySelector<HTMLElement>('.nano-viewer');
 
-  for (const button of buttons) {
-    button.addEventListener('click', () => {
-      const file = button.dataset.file;
-      if (!file || !title) return;
+	for (const button of buttons) {
+		button.addEventListener('click', () => {
+		const file = button.dataset.file;
+		if (!file || !title) return;
+		
+		viewer?.removeAttribute('hidden');
+		title.textContent = button.textContent?.trim() ?? file;
 
-      title.textContent = file;
+		for (const item of buttons) {
+			item.setAttribute('aria-current', String(item === button));
+		}
 
-      for (const item of buttons) {
-        item.setAttribute('aria-current', String(item === button));
-      }
+		for (const panel of panels) {
+			panel.hidden = panel.dataset.panel !== file;
+		}
+		});
+	}
+	document.querySelector('#nano-open-help')?.addEventListener('click', () => {
+	document.querySelector<HTMLDialogElement>('#nano-help')?.showModal();
+	});
 
-      for (const panel of panels) {
-        panel.hidden = panel.dataset.panel !== file;
-      }
-    });
-  }
+	const searchDialog = document.querySelector<HTMLDialogElement>('#nano-search');
+	const searchInput = document.querySelector<HTMLInputElement>('#nano-search-input');
+	const searchResult = document.querySelector('#nano-search-result');
+
+	document.querySelector('#nano-open-search')?.addEventListener('click', () => {
+		if (!searchDialog || !searchInput || !searchResult) return;
+
+		searchInput.value = '';
+		searchResult.textContent = '';
+		searchDialog.showModal();
+		searchInput.focus();
+	});
+
+	searchInput?.addEventListener('input', () => {
+	if (!searchResult) return;
+
+	const term = searchInput.value.trim().toLowerCase();
+	const activePanel = [...panels].find(panel => !panel.hidden);
+	const lines = activePanel?.innerText.split('\n') ?? [];
+	const matches = term
+		? lines.filter(line => line.toLowerCase().includes(term))
+		: [];
+
+	searchResult.textContent = !term
+		? ''
+		: matches.length
+		? `Primera línea encontrada: ${matches[0].trim()}`
+		: 'Sin coincidencias en este archivo.';
+	});
+
+	document.querySelector('#nano-exit')?.addEventListener('click', () => {
+		if (!viewer) return;
+
+		const selected = document.querySelector<HTMLButtonElement>(
+			'.explorer-files button[aria-current="true"]'
+		);
+
+		viewer.hidden = true;
+		selected?.removeAttribute('aria-current');
+
+		const folder = selected?.closest('details');
+		if (folder instanceof HTMLDetailsElement) folder.open = true;
+
+		selected?.focus();
+	});
+
+	const shortcuts: Record<string, string> = {
+		g: 'nano-open-help',
+		w: 'nano-open-search',
+		x: 'nano-exit',
+	};
+
+	viewer?.addEventListener('keydown', (event) => {
+		if (event.ctrlKey || event.altKey || event.metaKey || event.repeat) return;
+		if (event.target instanceof Element && event.target.closest('dialog')) return;
+
+		const actionId = shortcuts[event.key.toLowerCase()];
+		if (!actionId) return;
+
+		event.preventDefault();
+		document.getElementById(actionId)?.click();
+	});
 </script>
