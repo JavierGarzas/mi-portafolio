@@ -134,14 +134,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 							<p>GitHub: <a href="https://github.com/JavierGarzas">JavierGarzas</a></p>
 						</div>
 						<div class="nano-bar nano-actions">
-							<button type="button" id="nano-open-help" aria-haspopup="dialog" aria-keyshortcuts="G">
-								<kbd>G</kbd> Ayuda
+							<button type="button" id="nano-open-help" aria-haspopup="dialog" aria-keyshortcuts="G" aria-label="Ayuda">
+								^G Ayuda
 							</button>
-							<button type="button" id="nano-open-search" aria-haspopup="dialog" aria-keyshortcuts="W">
-								<kbd>W</kbd> Buscar
+							<button type="button" id="nano-open-search" aria-haspopup="dialog" aria-keyshortcuts="W" aria-label="Buscar">
+								^W Buscar
 							</button>
-							<button type="button" id="nano-exit" aria-keyshortcuts="X">
-								<kbd>X</kbd> Salir
+							<button type="button" id="nano-exit" aria-keyshortcuts="X" aria-label="Salir">
+								^X Salir
 							</button>
 						</div>
 
@@ -401,7 +401,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	.explorer-heading::-webkit-details-marker {
-		
+		display: none;
 	}
 
 	.explorer-heading::before {
@@ -411,7 +411,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	.explorer-folder[open] > .explorer-heading::before {
-		
+		transform: rotate(90deg);
 	}
 
 	.explorer-files [aria-current="true"] {
@@ -477,13 +477,6 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		align-items: center;
 		justify-self: start;
 		gap: 0.4rem;
-	}
-
-	.nano-actions kbd {
-		padding: 0 0.25rem;
-		background: #E7EDF5;
-		color: #101F55;
-		font: inherit;
 	}
 
 	.nano-actions button:focus-visible {
