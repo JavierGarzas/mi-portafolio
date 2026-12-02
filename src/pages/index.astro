@@ -1,6 +1,8 @@
 ---
+import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import foto from '../content/arco.jpeg';
+import profilePhoto from '../assets/foto-portafolio.png';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 ---
 
@@ -10,14 +12,20 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		<BaseHead title={SITE_TITLE} description={SITE_DESCRIPTION} image={foto} />
 	</head>
 	<body>
-		<div class="portfolio-window" id="portfolio-window">
+		<script is:inline>
+			if (document.readyState !== "complete") {
+				document.body.classList.add("is-loading");
+				window.addEventListener("load", () => document.body.classList.remove("is-loading"), { once: true });
+			}
+		</script>
+		<div class="portfolio-window is-maximized" id="portfolio-window">
 			<div class="portfolio-titlebar">
 				<span class="portfolio-title">Portafolio de Javier</span>
 				<div class="window-controls" role="group" aria-label="Controles de la ventana">
 					<button type="button" class="window-control window-control--minimize" id="portfolio-minimize"
 						aria-controls="portfolio-workspace" aria-expanded="true" aria-label="Minimizar ventana" title="Minimizar ventana"></button>
 					<button type="button" class="window-control window-control--maximize" id="portfolio-maximize"
-						aria-controls="portfolio-window" aria-label="Maximizar ventana" title="Maximizar ventana"></button>
+						aria-controls="portfolio-window" aria-label="Restaurar tamaño" title="Restaurar tamaño"></button>
 					<button type="button" class="window-control window-control--close" id="portfolio-close"
 						aria-controls="portfolio-window" aria-label="Cerrar ventana" title="Cerrar ventana"></button>
 				</div>
@@ -56,24 +64,38 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 					<section class="nano-viewer" aria-label="Visor de texto" tabindex="0">
 						<div class="nano-bar" id="nano-filename" aria-live="polite">Sobre-mi.txt</div>
 						<div class="nano-content" data-panel="sobre-mi.txt">
-							<div class="grid min-w-0 grow basis-72 gap-3">
-								<div>
-									<p><strong>Javier Garzas Calero</strong></p>
-									<p>Estudiante de Ingeniería Informática</p>
-								</div>
-									<p data-caret-end><strong>Idiomas:</strong> inglés B1 (Trinity), italiano A2 y francés básico.</p>
-								</div>
+							<div class="nano-profile">
+								<Image
+									src={profilePhoto}
+									alt="Retrato de Javier Garzas Calero"
+									width={360}
+									loading="eager"
+									decoding="async"
+									class="nano-profile-photo"
+								/>
+								<div class="grid min-w-0 grow basis-72 gap-3">
+									<div>
+										<p><strong>Javier Garzas Calero</strong></p>
+										<p>Estudiante de último curso de Ingeniería Informática en la UCLM. He participado en proyectos de desarrollo, bases de datos e infraestructura. 
+											Busco prácticas o un puesto junior en tecnología, soy una persona con aficiones por la música y los deportes. Mi objetivo es contruir un camino profesional exitoso aprendiendo en cada parte de este.
+											Soy comprometido, tengo buena comunicacion en equipo como he demostrado en proyectos, y me gusta aprender nuevas tecnologías y herramientas.
+										</p>
+									</div>
+										<p><strong>Idiomas:</strong></p>
+										<p data-caret-end>	inglés B1 (Trinity), italiano A2 y francés básico.</p>
+									</div>
+							</div>
 
 							<pre class="nano-guitar" aria-hidden="true">
-								.----.
-								|o  o|
-								|o  o|
-								'||||'
-								||||
-								||||
-								.-||||-.
+							  .----.
+							  |o  o|
+							  |o  o|
+							  '||||'
+							   ||||
+							   ||||
+						     .-||||-.
 							/   ()   \
-							|          |
+						   |          |
 							\        /
 							 '------'</pre>
 						</div>
@@ -240,7 +262,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		border: 1px solid #E1EDFF;
 		border-radius: 3px;
 		box-shadow: inset 1px 1px #ADD5FF, inset -1px -1px #15408D;
-		cursor: pointer;
+		cursor: var(--cursor-pointer);
 	}
 
 	.window-control:hover {
@@ -345,7 +367,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		border-radius: 4px;
 		box-shadow: inset 1px 1px #75A4EE;
 		font: bold 1rem/1.3 Tahoma, Verdana, sans-serif;
-		cursor: pointer;
+		cursor: var(--cursor-pointer);
 	}
 
 	.portfolio-reopen:focus-visible {
@@ -420,6 +442,33 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		gap: 1rem;
 	}
 
+	.nano-profile {
+		display: flex;
+		flex: 1 1 28rem;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 1rem;
+		min-inline-size: 0;
+	}
+
+	.nano-profile-photo {
+		display: block;
+		flex: none;
+		inline-size: clamp(6.5rem, 11vw, 9.5rem);
+		max-inline-size: 100%;
+		block-size: auto;
+		padding: 2px;
+		background: var(--frame-beige);
+		border: 1px solid var(--frame-dark);
+		box-shadow: 1px 1px 0 var(--frame-light);
+	}
+
+	@media (max-width: 699px) {
+		.nano-profile {
+			justify-content: center;
+		}
+	}
+
 	.nano-content p {
 		margin: 0;
 	}
@@ -454,9 +503,14 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		line-height: 1.05;
 	}
 
+	.nano-content :is(p, pre) {
+		cursor: var(--cursor-text);
+	}
+
 	.nano-content a {
 		color: #152852;
 		text-decoration: underline;
+		cursor: var(--cursor-pointer);
 	}
 
 	.nano-content[hidden] {
@@ -481,7 +535,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 		display: block;
 		width: 100%;
 		text-align: left;
-		cursor: pointer;
+		cursor: var(--cursor-pointer);
 	}
 
 	@media (max-width: 699px) {
@@ -611,6 +665,17 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 	body {
 		background: #ECEADE;
+		--cursor-default: url("../assets/cursor-clasico.png") 1 1, auto;
+		--cursor-pointer: url("../assets/cursor-mano.png") 7 1, pointer;
+		--cursor-text: text;
+		cursor: var(--cursor-default);
+	}
+
+	body.is-loading {
+		--cursor-wait: url("../assets/cursor-espera.png") 13 13, wait;
+		--cursor-default: var(--cursor-wait);
+		--cursor-pointer: var(--cursor-wait);
+		--cursor-text: var(--cursor-wait);
 	}
 
 	.portfolio-explorer {
@@ -621,7 +686,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 	.explorer-heading {
 		list-style: none;
-		cursor: pointer;
+		cursor: var(--cursor-pointer);
 		font-weight: bold;
 	}
 
@@ -670,7 +735,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 	.nano-actions button,
 	.nano-dialog button {
-		cursor: pointer;
+		cursor: var(--cursor-pointer);
 	}
 
 	.nano-dialog {
@@ -702,6 +767,7 @@ import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 	}
 
 	.nano-dialog input {
+		cursor: var(--cursor-text);
 		display: block;
 		width: 100%;
 		margin: 0.35rem 0;
