@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
 import foto from '../content/arco.jpeg';
-import profilePhoto from '../assets/foto-portafolio.png';
+import profilePhoto from '../assets/foto_portafolio.png';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
 
 const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-calero.pdf';
@@ -73,11 +73,13 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 										<h1 id="nano-profile-title">Javier Garzas Calero</h1>
 										<p class="nano-profile-subtitle">Estudiante de Ingeniería Informática · UCLM</p>
 									</header>
-									<p class="nano-profile-bio">He participado en proyectos de desarrollo, bases de datos e infraestructura.
-											Busco prácticas o un puesto junior en tecnología, soy una persona con aficiones por la música y los deportes. Mi objetivo es contruir un camino profesional exitoso aprendiendo en cada parte de este.
-											Soy comprometido, tengo buena comunicacion en equipo como he demostrado en proyectos, y me gusta aprender nuevas tecnologías y herramientas.</p>
+									<p class="nano-profile-bio">Me llamo Javier Garzás Calero, tengo 22 años y soy estudiante de Ingeniería Informática en la Universidad de Castilla-La Mancha.
+											Busco prácticas o un puesto junior en tecnología. Mi objetivo es construir un camino profesional exitoso aprendiendo en cada parte de este.
+											Tengo aficiones como la guitarra y los deportes de equipo, que me han enseñado a tener constancia y pasión en las cosas que hago.
+											Soy comprometido, tengo buena comunicación en equipo en base a experiencias, y me apasiona explorar nuevas tecnologías y herramientas. He participado en proyectos de desarrollo, bases de datos e infraestructura.
+											</p>
 									<a class="nano-profile-download" href={cvUrl} download>
-										Descargar currículum <span aria-hidden="true">↓</span>
+										Descargar currículum	
 									</a>
 								</div>
 								<figure class="nano-profile-portrait">
@@ -89,7 +91,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 										decoding="async"
 										class="nano-profile-photo"
 									/>
-									<figcaption>perfil.webp</figcaption>
+									<figcaption>perfil.png</figcaption>
 								</figure>
 								<div class="nano-profile-languages">
 									<h2>Idiomas</h2>
