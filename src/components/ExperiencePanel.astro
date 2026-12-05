@@ -1,0 +1,104 @@
+<section class="experience-sheet" aria-labelledby="experience-title">
+	<h2 id="experience-title">Experiencia laboral</h2>
+
+	<section class="experience-entry" aria-labelledby="experience-agriculture">
+		<div class="experience-copy">
+			<h3 id="experience-agriculture">Sector agrícola</h3>
+			<p class="experience-role">Campañas de verano</p>
+			<p>Trabajos de temporada durante las campañas de verano.</p>
+		</div>
+		<div class="experience-skills">
+			<h4><span aria-hidden="true">[ </span>Competencias<span aria-hidden="true"> ]</span></h4>
+			<ul role="list">
+				<li>Disciplina</li>
+				<li>Capacidad de adaptación</li>
+			</ul>
+		</div>
+	</section>
+
+	<section class="experience-entry" aria-labelledby="experience-industry">
+		<div class="experience-copy">
+			<h3 id="experience-industry">Sector industrial</h3>
+			<p class="experience-role">Operario y peón de fábrica</p>
+			<p>Realicé tareas de operario y peón en fábrica, con atención al control de las tareas asignadas.</p>
+		</div>
+		<div class="experience-skills">
+			<h4><span aria-hidden="true">[ </span>Competencias<span aria-hidden="true"> ]</span></h4>
+			<ul role="list">
+				<li>Atención al detalle</li>
+				<li data-caret-end>Seguimiento de tareas</li>
+			</ul>
+		</div>
+	</section>
+</section>
+
+<style>
+	.experience-sheet {
+		align-self: flex-start;
+		container-type: inline-size;
+		inline-size: 100%;
+		min-inline-size: 0;
+	}
+
+	h2,
+	h3,
+	h4,
+	.experience-role {
+		margin: 0;
+		color: inherit;
+		line-height: 1.2;
+	}
+
+	h2 {
+		margin-block-end: clamp(1.3rem, 3.5cqi, 2.8rem);
+		font-size: clamp(1.85rem, 4.1cqi, 3.1rem);
+	}
+
+	.experience-entry {
+		--experience-gap: clamp(1.2rem, 3.4cqi, 2.65rem);
+		display: grid;
+		grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr);
+		align-items: start;
+		gap: clamp(0.9rem, 3cqi, 2.4rem);
+	}
+
+	.experience-entry + .experience-entry {
+		margin-block-start: var(--experience-gap);
+		padding-block-start: var(--experience-gap);
+		background: var(--section-rule) top left / 100% 1px no-repeat;
+	}
+
+	h3 {
+		margin-block-end: 0.4rem;
+		font-size: clamp(1.35rem, 3.2cqi, 2.4rem);
+	}
+
+	p,
+	ul {
+		margin: 0;
+		font-size: clamp(1rem, 1.75cqi, 1.4rem);
+		line-height: 1.5;
+		cursor: var(--cursor-text);
+	}
+
+	.experience-role {
+		margin-block-end: 0.35rem;
+		font-size: clamp(1.0625rem, 1.95cqi, 1.55rem);
+	}
+
+	h4 {
+		margin-block-end: 0.45rem;
+		font-size: clamp(1.0625rem, 1.95cqi, 1.55rem);
+	}
+
+	ul {
+		padding: 0;
+		list-style: none;
+	}
+
+	@container (max-width: 35rem) {
+		.experience-entry {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

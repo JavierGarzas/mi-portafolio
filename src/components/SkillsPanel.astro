@@ -1,0 +1,183 @@
+---
+interface SkillGroup {
+	title: string;
+	items: [label: string, icon: string][];
+	note?: string;
+}
+
+const iconRoot = import.meta.env.BASE_URL.replace(/\/$/, '') + '/project-icons/';
+const groups: SkillGroup[] = [
+	{
+		title: 'Programación',
+		items: [
+			['Java', 'java.svg'],
+			['Python', 'python.svg'],
+			['C', 'c.svg'],
+			['C++', 'cpp.svg'],
+			['C#', 'csharp.svg'],
+			['Visual Basic .NET', 'visual-basic.svg'],
+		],
+	},
+	{
+		title: 'Web y escritorio',
+		items: [
+			['HTML', 'html.svg'],
+			['CSS', 'css.svg'],
+			['JavaScript', 'javascript.svg'],
+			['.NET', 'dotnet.svg'],
+			['WPF/XAML', 'wpf-xaml.png'],
+			['Windows Forms', 'windows.svg'],
+		],
+	},
+	{
+		title: 'Bases de datos',
+		items: [
+			['SQL', 'sql.png'],
+			['MySQL', 'mysql.svg'],
+			['Oracle SQL Developer', 'oracle.svg'],
+			['Modelado relacional', 'relational.png'],
+		],
+	},
+	{
+		title: 'Ingeniería del software',
+		items: [
+			['UML', 'uml.svg'],
+			['Visual Paradigm', 'visual-paradigm.png'],
+			['Git', 'git.svg'],
+			['GitHub', 'github.svg'],
+			['Maven', 'maven.svg'],
+			['JUnit', 'junit.svg'],
+			['JaCoCo', 'jacoco.gif'],
+		],
+	},
+	{
+		title: 'Sistemas y redes',
+		items: [
+			['Linux', 'linux.svg'],
+			['Docker', 'docker.svg'],
+			['Kubernetes', 'kubernetes.svg'],
+			['VirtualBox', 'virtualbox.svg'],
+			['Cisco Packet Tracer', 'cisco.svg'],
+			['SNMP', 'lan.png'],
+		],
+	},
+	{
+		title: 'Cloud',
+		items: [['Microsoft Azure', 'azure.svg']],
+		note: 'AZ-104 en preparación',
+	},
+	{
+		title: 'Microprocesadores',
+		items: [
+			['STM32', 'stm32.svg'],
+			['PlatformIO', 'platformio.svg'],
+		],
+	},
+];
+---
+
+<section class="skills-sheet">
+	<h2 id="skills-title">Competencias</h2>
+
+	{groups.map(({ title, items, note }) => (
+		<section class="skill-group">
+			<h3>{title}:</h3>
+			<div class="skills-row">
+				<ul role="list">
+					{items.map(([label, icon]) => (
+						<li>
+							<img src={iconRoot + icon} width="46" height="46" alt="" loading="lazy" decoding="async" />
+							<span>{label}</span>
+						</li>
+					))}
+				</ul>
+				{note && <p>{note}</p>}
+			</div>
+		</section>
+	))}
+	<div aria-hidden="true" data-caret-end></div>
+</section>
+
+<style>
+	.skills-sheet {
+		container-type: inline-size;
+	}
+
+	h2,
+	h3,
+	p {
+		margin: 0;
+		color: inherit;
+	}
+
+	h2 {
+		margin-block-end: 0.8rem;
+		font-size: clamp(1.75rem, 4.1cqi, 3.125rem);
+		line-height: 1.15;
+	}
+
+	h3 {
+		margin-block-end: 0.55rem;
+		font-size: clamp(1.15rem, 2.45cqi, 1.65rem);
+		line-height: 1.2;
+	}
+
+	.skill-group + .skill-group {
+		margin-block-start: 1rem;
+		padding-block-start: 0.85rem;
+		background: var(--section-rule) top left / 100% 1px no-repeat;
+	}
+
+	.skills-row {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.65rem 1rem;
+	}
+
+	ul {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: 0.45rem;
+		max-inline-size: 100%;
+		margin: 0;
+		padding: 0;
+		list-style: none;
+	}
+
+	ul:only-child {
+		flex-basis: 100%;
+	}
+
+	li {
+		display: grid;
+		grid-template-rows: auto 1fr;
+		justify-items: center;
+		align-items: start;
+		gap: 0.3rem;
+		inline-size: min(100%, clamp(6rem, 13cqi, 7.6rem));
+		min-block-size: 6.6rem;
+		padding: 0.55rem 0.2rem 0.4rem;
+		background: #E7EDF5;
+		border: 2px solid;
+		border-color: var(--frame-light) var(--frame-dark) var(--frame-dark) var(--frame-edge);
+		box-shadow: 0 0 0 1px var(--frame-edge);
+		font-size: clamp(0.82rem, 1.6cqi, 1.02rem);
+		line-height: 1.18;
+		text-align: center;
+		overflow-wrap: anywhere;
+	}
+
+	li img {
+		display: block;
+		inline-size: clamp(2.15rem, 4.7cqi, 3rem);
+		block-size: clamp(2.15rem, 4.7cqi, 3rem);
+		object-fit: contain;
+	}
+
+	p {
+		font-size: clamp(0.9rem, 1.65cqi, 1.1rem);
+		cursor: var(--cursor-text);
+	}
+</style>

@@ -1,0 +1,143 @@
+---
+const email = 'jgarzasc04@gmail.com';
+const mailto = 'mailto:' + email;
+---
+
+<section class="contact-sheet" aria-labelledby="contact-title">
+	<h2 id="contact-title">Contacto</h2>
+	<p class="contact-intro">Busco prácticas o un puesto junior en tecnología.</p>
+
+	<div class="contact-mail">
+		<p>Correo: <a id="contact-email" href={mailto}>{email}</a></p>
+		<div class="contact-actions">
+			<a class="portfolio-primary-action" href={mailto}>Enviar correo</a>
+			<button class="portfolio-primary-action" id="contact-copy" type="button">Copiar dirección</button>
+		</div>
+	</div>
+	<p class="contact-status" id="contact-status" role="status"></p>
+
+	<dl class="contact-details">
+		<div>
+			<dt>GitHub:</dt>
+			<dd><a href="https://github.com/JavierGarzas">JavierGarzas</a></dd>
+		</div>
+		<div>
+			<dt>Teléfono:</dt>
+			<dd>699 264 603</dd>
+		</div>
+		<div>
+			<dt>Localidad:</dt>
+			<dd data-caret-end>Daimiel, Ciudad Real</dd>
+		</div>
+	</dl>
+</section>
+
+<script>
+	const emailLink = document.querySelector<HTMLAnchorElement>('#contact-email');
+	const copy = document.querySelector<HTMLButtonElement>('#contact-copy');
+	const status = document.querySelector<HTMLElement>('#contact-status');
+
+	if (emailLink && copy && status) {
+		copy.addEventListener('click', async () => {
+			const address = emailLink.textContent?.trim();
+			if (!address) return;
+
+			status.textContent = '';
+			try {
+				await navigator.clipboard.writeText(address);
+				status.textContent = 'Dirección copiada.';
+			} catch {
+				const selection = window.getSelection();
+				if (selection) {
+					const range = document.createRange();
+					range.selectNodeContents(emailLink);
+					selection.removeAllRanges();
+					selection.addRange(range);
+				}
+				status.textContent = selection
+					? 'Dirección seleccionada. Puedes copiarla manualmente.'
+					: 'Selecciona la dirección de correo para copiarla.';
+			}
+		});
+	}
+</script>
+
+<style>
+	.contact-sheet {
+		align-self: flex-start;
+		container-type: inline-size;
+		inline-size: 100%;
+		min-inline-size: 0;
+	}
+
+	h2,
+	p,
+	dl,
+	dd {
+		margin: 0;
+		color: inherit;
+	}
+
+	h2 {
+		margin-block-end: 0.6rem;
+		font-size: clamp(2rem, 5cqi, 3.75rem);
+		line-height: 1.15;
+	}
+
+	p,
+	dl {
+		font-size: clamp(1rem, 1.85cqi, 1.4rem);
+		line-height: 1.45;
+	}
+
+	.contact-intro {
+		margin-block-end: clamp(1rem, 3cqi, 2rem);
+		cursor: var(--cursor-text);
+	}
+
+	.contact-mail,
+	.contact-actions {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: center;
+		gap: 0.65rem 1rem;
+	}
+
+	.contact-mail p {
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+		cursor: var(--cursor-text);
+	}
+
+	.contact-actions .portfolio-primary-action {
+		display: inline-flex;
+		justify-content: center;
+	}
+
+	a:not(.portfolio-primary-action) {
+		color: inherit;
+		text-decoration: underline;
+		cursor: var(--cursor-pointer);
+	}
+
+	.contact-status:not(:empty) {
+		margin-block-start: 0.6rem;
+		font-size: 0.9rem;
+	}
+
+	.contact-details {
+		display: grid;
+		grid-template-columns: repeat(3, minmax(0, 1fr));
+		gap: 0.9rem 1.25rem;
+		margin-block-start: clamp(1.25rem, 3cqi, 2rem);
+		padding-block-start: clamp(0.9rem, 2.3cqi, 1.6rem);
+		background: var(--section-rule) top left / 100% 1px no-repeat;
+		overflow-wrap: anywhere;
+	}
+
+	@container (max-width: 32rem) {
+		.contact-details {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

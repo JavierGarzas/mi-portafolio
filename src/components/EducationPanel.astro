@@ -1,0 +1,126 @@
+---
+import { Image } from 'astro:assets';
+import uclmMark from '../assets/education/uclm.png';
+import padovaSeal from '../assets/education/padova.png';
+---
+
+<section class="education-sheet" aria-labelledby="education-title">
+	<h2 id="education-title">Formación</h2>
+
+	<section class="education-entry" aria-labelledby="education-degree">
+		<div class="education-copy">
+			<h3 id="education-degree">Grado en Ingeniería Informática · UCLM</h3>
+			<p>Universidad de Castilla-La Mancha · Ciudad Real</p>
+			<p>Intensificación en Ingeniería de Computadores.</p>
+			<p>Finalización prevista: julio de 2027.</p>
+			<p>Nota media: 7,13/10.</p>
+		</div>
+		<div class="education-emblem">
+			<Image src={uclmMark} alt="Emblema de la Universidad de Castilla-La Mancha" width={Math.min(360, uclmMark.width)} loading="lazy" decoding="async" />
+		</div>
+	</section>
+
+	<section class="education-entry" aria-labelledby="education-erasmus">
+		<div class="education-copy">
+			<h3 id="education-erasmus">Movilidad Erasmus</h3>
+			<p>Università degli Studi di Padova · Italia · 2025–2026</p>
+			<p>Estudios de sistemas distribuidos y aprendizaje automático.</p>
+			<p data-caret-end>Adaptación a un entorno académico multicultural.</p>
+		</div>
+		<div class="education-emblem">
+			<Image src={padovaSeal} alt="Sello de la Universidad de Padova" width={360} loading="lazy" decoding="async" />
+		</div>
+	</section>
+</section>
+
+<style>
+	.education-sheet {
+		align-self: flex-start;
+		--education-gap: clamp(1.05rem, 3cqi, 2rem);
+		container-type: inline-size;
+		inline-size: 100%;
+		min-inline-size: 0;
+	}
+
+	h2,
+	h3 {
+		margin: 0;
+		color: inherit;
+		line-height: 1.18;
+	}
+
+	h2 {
+		margin-block-end: clamp(1.05rem, 2.4cqi, 1.9rem);
+		padding-block-end: clamp(0.7rem, 1.6cqi, 1.25rem);
+		background: var(--section-rule) bottom left / 100% 1px no-repeat;
+		font-size: clamp(2rem, 5.3cqi, 4rem);
+	}
+
+	.education-entry {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) clamp(6.5rem, 25cqi, 17rem);
+		align-items: start;
+		gap: clamp(0.9rem, 3cqi, 2.5rem);
+	}
+
+	.education-entry + .education-entry {
+		margin-block-start: var(--education-gap);
+		padding-block-start: var(--education-gap);
+		background: var(--section-rule) top left / 100% 1px no-repeat;
+	}
+
+	.education-copy h3 {
+		margin-block-end: clamp(0.55rem, 2.2cqi, 1.45rem);
+		font-size: clamp(1.2rem, 2.9cqi, 2.1rem);
+	}
+
+	#education-erasmus {
+		font-size: clamp(1.4rem, 3.5cqi, 2.5rem);
+	}
+
+	p {
+		margin: 0;
+		font-size: clamp(1rem, 1.8cqi, 1.38rem);
+		line-height: 1.55;
+		cursor: var(--cursor-text);
+	}
+
+	.education-emblem {
+		display: grid;
+		place-items: center;
+		justify-self: center;
+		inline-size: min(100%, 13rem);
+		aspect-ratio: 1;
+		padding: clamp(0.6rem, 2.1cqi, 1.35rem);
+		background: #F7F1E5;
+		border: 6px solid;
+		border-color: var(--frame-light) var(--frame-dark) var(--frame-dark) var(--frame-edge);
+		box-shadow:
+			0 0 0 1px var(--frame-dark),
+			inset 0 0 0 2px var(--frame-dark),
+			inset 0 0 0 5px #E9DFC7,
+			inset 0 0 9px 6px #5C54421F,
+			2px 3px 6px #15285238;
+		isolation: isolate;
+	}
+
+	.education-emblem img {
+		display: block;
+		inline-size: 100%;
+		aspect-ratio: 1;
+		height: auto;
+		object-fit: contain;
+		mix-blend-mode: multiply;
+	}
+
+	@container (max-width: 32rem) {
+		.education-entry {
+			grid-template-columns: minmax(0, 1fr);
+		}
+
+		.education-emblem {
+			justify-self: end;
+			inline-size: min(100%, 9rem);
+		}
+	}
+</style>

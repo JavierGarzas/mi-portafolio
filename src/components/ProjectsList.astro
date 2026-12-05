@@ -1,0 +1,133 @@
+---
+import ProjectCard from './ProjectCard.astro';
+import nttBata from '../assets/projects/ntt-bata.webp';
+import linux from '../assets/projects/linux.webp';
+import cisco from '../assets/projects/cisco.webp';
+import formula from '../assets/projects/formula-1.webp';
+import activos from '../assets/projects/activos.webp';
+import sokoban from '../assets/projects/sokoban.webp';
+
+const featured = [
+	{
+		title: 'Digital Builders - NTTBATA',
+		description: 'En el reto Digital Builders de NTT DATA y la UCLM colaboré en el análisis de requisitos, la planificación y el diseño de la arquitectura. El prototipo permite consultar prendas por tienda, talla y color, simular una reserva y generar un código QR para validar la recogida en caja.',
+		image: nttBata,
+		imageAlt: 'Captura de la portada del prototipo NTT-BATA, con acceso al catálogo y a la consulta de reservas',
+		tools: [{ name: 'HTML', icon: 'html.svg' }, { name: 'CSS', icon: 'css.svg' }, { name: 'JavaScript', icon: 'javascript.svg' }],
+		links: [
+			{ label: 'Probar el prototipo', url: 'https://javiergarzas.github.io/nttbata.github.io/' },
+			{ label: 'Ver NTT-BATA en GitHub', url: 'https://github.com/JavierGarzas/nttbata.github.io' },
+		],
+	},
+	{
+		title: 'Administración de sistemas Linux',
+		description: 'En las prácticas de infraestructura trabajé con Docker y preparé una demostración de Kubernetes en Linux. Documenté cómo incorporar nodos al clúster, desplegar Nginx y comprobar el estado del pod con kubectl.',
+		image: linux,
+		imageAlt: 'Extracto de la guía original con los comandos para desplegar y comprobar un pod de Nginx',
+		tools: [{ name: 'Linux', icon: 'linux.svg' }, { name: 'Docker', icon: 'docker.svg' }, { name: 'Kubernetes', icon: 'kubernetes.svg' }],
+		links: [{ label: 'Ver repositorio de Linux', url: 'https://github.com/JavierGarzas/laboratorio-administracion-linux' }],
+	},
+	{
+		title: 'Laboratorios de redes con Cisco',
+		description: 'Diseñé topologías en Cisco Packet Tracer para prácticas de red local, domótica y monitorización. Configuré dispositivos y servicios de red en el entorno simulado y documenté las comprobaciones de conectividad y la consulta de información mediante SNMP.',
+		image: cisco,
+		imageAlt: 'Topología de Cisco Packet Tracer extraída de la memoria original de la práctica de domótica',
+		tools: [{ name: 'Cisco Packet Tracer', icon: 'cisco.svg' }, { name: 'LAN', icon: 'lan.png' }, { name: 'SNMP', icon: 'snmp.png' }],
+		links: [{ label: 'Ver repositorio de redes', url: 'https://github.com/JavierGarzas/laboratorios-redes-packet-tracer' }],
+	},
+	{
+		title: 'Bases de datos · Gestión de Fórmula 1',
+		description: 'Desarrollamos una aplicación de escritorio para consultar y gestionar pilotos, escuderías y carreras. Trabajé en las clasificaciones por puntos y en la consulta de varias temporadas, usando uniones y agregaciones en MySQL para calcular los resultados.',
+		image: formula,
+		containImage: true,
+		imageAlt: 'Diagrama entidad-relación original de la base de datos de Fórmula 1',
+		tools: [{ name: 'MySQL', icon: 'mysql.svg' }, { name: 'VB.NET', icon: 'visual-basic.svg' }, { name: 'Windows Forms', icon: 'windows.svg' }],
+		links: [{ label: 'Ver repositorio de Fórmula 1', url: 'https://github.com/Fergohh/practica3' }],
+	},
+];
+
+const more = [
+	{
+		title: 'Gestión de activos de datos',
+		description: 'Aplicación por componentes para gestionar activos de datos y consultar su mapa. Colaboré en la documentación de requisitos y definí clases iniciales para solicitudes y administración, con objetos DAO separados del dominio.',
+		image: activos,
+		imageAlt: 'Código Java original de la clase Solicitud del proyecto de gestión de activos',
+		tools: [{ name: 'Java', icon: 'java.svg' }, { name: 'Maven', icon: 'maven.svg' }, { name: 'UML', icon: 'uml.svg' }],
+		links: [{ label: 'Ver repositorio del equipo', url: 'https://github.com/JoseCarlosFdez/ISO24-ISO2-B01' }],
+	},
+	{
+		title: 'Solucionador de Sokoban',
+		description: 'Modelé cada tablero como un estado con la posición del jugador, las cajas y los objetivos. Implementé estrategias de búsqueda en grafos y una heurística de distancia de Manhattan para encontrar secuencias de movimientos que resuelvan los niveles.',
+		image: sokoban,
+		imageAlt: 'Tablero de prueba y salida real del programa Sokoban al ejecutar una búsqueda en anchura',
+		tools: [{ name: 'Python', icon: 'python.svg' }],
+	},
+];
+---
+
+<section class="projects-list" aria-labelledby="projects-title">
+	<h2 id="projects-title">Proyectos destacados</h2>
+	<div class="projects-rows">
+		{featured.map(project => <ProjectCard {...project} />)}
+	</div>
+	<details class="projects-more">
+		<summary class="portfolio-primary-action">
+			<span class="projects-more-closed">Ver más proyectos</span>
+			<span class="projects-more-open">Ver menos proyectos</span>
+		</summary>
+		<div class="projects-rows projects-extra">
+			{more.map(project => <ProjectCard {...project} />)}
+		</div>
+	</details>
+</section>
+
+<style>
+	.projects-list {
+		container-type: inline-size;
+	}
+
+	h2 {
+		margin: 0 0 1rem;
+		padding-block-end: 0.45rem;
+		background: var(--section-rule) bottom left / 100% 1px no-repeat;
+		color: inherit;
+		font-size: clamp(1.3rem, 3.8vw, 2.45rem);
+		line-height: 1.2;
+	}
+
+	.projects-rows {
+		display: grid;
+		gap: 1rem;
+	}
+
+	.projects-more {
+		margin-block-start: 1.2rem;
+	}
+
+	summary {
+		display: flex;
+		justify-content: center;
+		inline-size: fit-content;
+		max-inline-size: 100%;
+		margin-inline: auto;
+		list-style: none;
+		text-align: center;
+	}
+
+	summary::-webkit-details-marker {
+		display: none;
+	}
+
+	.projects-more-open,
+	.projects-more[open] .projects-more-closed {
+		display: none;
+	}
+
+	.projects-more[open] .projects-more-open {
+		display: inline;
+	}
+
+	.projects-extra {
+		margin-block-start: 1.2rem;
+	}
+</style>

@@ -1,0 +1,160 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+
+interface Props {
+	title: string;
+	description: string;
+	image: ImageMetadata;
+	imageAlt: string;
+	containImage?: boolean;
+	tools: { name: string; icon: string }[];
+	links?: { label: string; url: string }[];
+}
+
+const { title, description, image, imageAlt, containImage = false, tools, links = [] } = Astro.props;
+const iconRoot = import.meta.env.BASE_URL.replace(/\/$/, '') + '/project-icons/';
+---
+
+<article class="project-card">
+	<div class="portfolio-photo-frame">
+		<Image
+			src={image}
+			alt={imageAlt}
+			width={Math.min(800, image.width)}
+			loading="lazy"
+			decoding="async"
+			class:list={['project-preview', { 'project-preview--contained': containImage }]}
+		/>
+	</div>
+	<div class="project-copy">
+		<h3>{title}</h3>
+		<p>{description}</p>
+		<ul class="project-tools" aria-label="Tecnologías" role="list">
+			{tools.map(({ name, icon }) => (
+				<li>
+					<img src={iconRoot + icon} alt="" width="30" height="30" loading="lazy" />
+					<span>{name}</span>
+				</li>
+			))}
+		</ul>
+		{links.length > 0 && (
+			<div class="project-links">
+				{links.map(({ label, url }) => <a href={url}>{label}</a>)}
+			</div>
+		)}
+	</div>
+</article>
+
+<style>
+	.project-card {
+		display: grid;
+		grid-template-columns: minmax(0, 1fr) minmax(0, 1.7fr);
+		align-items: center;
+		gap: clamp(0.75rem, 2cqi, 1.5rem);
+		padding: clamp(0.75rem, 2cqi, 1.25rem);
+		background: var(--frame-outer);
+		border: 3px solid;
+		border-color: var(--frame-light) var(--frame-dark) var(--frame-dark) var(--frame-light);
+		border-radius: 5px;
+		box-shadow: 0 0 0 1px var(--frame-edge);
+	}
+
+	.project-preview {
+		display: block;
+		inline-size: 100%;
+		block-size: auto;
+		aspect-ratio: 969 / 657;
+		object-fit: cover;
+		object-position: left center;
+	}
+
+	.project-preview--contained {
+		background: #FFFFFF;
+		object-fit: contain;
+		object-position: center;
+	}
+
+	.project-copy {
+		--project-divider: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 11px);
+		min-inline-size: 0;
+		overflow-wrap: anywhere;
+	}
+
+	h3 {
+		margin: 0;
+		padding-block-end: 0.3rem;
+		background: var(--project-divider) bottom left / 100% 1px no-repeat;
+		color: inherit;
+		font-size: clamp(1.15rem, 3cqi, 1.8rem);
+		line-height: 1.2;
+	}
+
+	p {
+		margin: 0.5rem 0 0;
+		font-size: clamp(0.9rem, 1.65cqi, 1.0625rem);
+		line-height: 1.5;
+		cursor: var(--cursor-text);
+	}
+
+	.project-tools {
+		display: flex;
+		flex-wrap: wrap;
+		align-items: stretch;
+		gap: 0.45rem 0;
+		margin: 0.7rem 0 0;
+		padding: 0.65rem 0 0;
+		background: var(--project-divider) top left / 100% 1px no-repeat;
+		list-style: none;
+	}
+
+	.project-tools li {
+		display: flex;
+		flex-direction: column;
+		align-items: center;
+		gap: 0.3rem;
+		padding-inline: clamp(0.4rem, 1.6cqi, 1rem);
+		font-size: 0.8rem;
+		line-height: 1.2;
+		text-align: center;
+	}
+
+	.project-tools li:not(:only-child) {
+		flex: 1 0 auto;
+	}
+
+	.project-tools li + li {
+		border-inline-start: 1px dashed var(--frame-dark);
+	}
+
+	.project-tools img {
+		inline-size: 1.875rem;
+		block-size: 1.875rem;
+		object-fit: contain;
+	}
+
+	.project-links {
+		display: flex;
+		flex-wrap: wrap;
+		gap: 0.3rem 1rem;
+		margin-block-start: 0.65rem;
+		font-size: 0.85rem;
+	}
+
+	.project-links a {
+		color: inherit;
+		text-decoration: underline;
+		cursor: var(--cursor-pointer);
+	}
+
+	.project-links a:focus-visible {
+		outline: 2px solid #2363C9;
+		outline-offset: 2px;
+	}
+
+	@container (max-width: 32rem) {
+		.project-card {
+			grid-template-columns: minmax(0, 1fr);
+		}
+	}
+</style>

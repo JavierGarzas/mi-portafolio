@@ -1,6 +1,11 @@
 ---
 import { Image } from 'astro:assets';
 import BaseHead from '../components/BaseHead.astro';
+import ContactPanel from '../components/ContactPanel.astro';
+import EducationPanel from '../components/EducationPanel.astro';
+import ExperiencePanel from '../components/ExperiencePanel.astro';
+import ProjectsList from '../components/ProjectsList.astro';
+import SkillsPanel from '../components/SkillsPanel.astro';
 import foto from '../content/arco.jpeg';
 import profilePhoto from '../assets/foto_portafolio.png';
 import { SITE_DESCRIPTION, SITE_TITLE } from '../consts';
@@ -78,7 +83,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 											Tengo aficiones como la guitarra y los deportes de equipo, que me han enseñado a tener constancia y pasión en las cosas que hago.
 											Soy comprometido, tengo buena comunicación en equipo en base a experiencias, y me apasiona explorar nuevas tecnologías y herramientas. He participado en proyectos de desarrollo, bases de datos e infraestructura.
 											</p>
-									<a class="nano-profile-download" href={cvUrl} download>
+									<a class="nano-profile-download portfolio-primary-action" href={cvUrl} download>
 										Descargar currículum	
 									</a>
 								</div>
@@ -89,7 +94,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 										width={360}
 										loading="eager"
 										decoding="async"
-										class="nano-profile-photo"
+										class="nano-profile-photo portfolio-photo-frame"
 									/>
 									<figcaption>perfil.png</figcaption>
 								</figure>
@@ -99,71 +104,20 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 								</div>
 							</section>
 						</div>
-						<div class="nano-content" data-panel="proyectos.txt" hidden>
-							<ul class="grid w-full gap-4" role="list">
-								<li>
-									<p><strong>NTT-BATA</strong></p>
-									<p>
-										Prototipo web en equipo para Digital Builders. Permite consultar prendas
-										por tienda, talla y color y simular reservas para recogida.
-									</p>
-									<p>HTML, CSS y JavaScript</p>
-									<a href="https://github.com/JavierGarzas/nttbata.github.io">
-										Ver NTT-BATA en GitHub
-									</a>
-								</li>
-
-								<li>
-									<p><strong>Solucionador de Sokoban</strong></p>
-									<p>
-										Práctica de tercer curso. Modelé el tablero como un conjunto de estados
-										y usé búsqueda en grafos y distancia de Manhattan para resolver niveles.
-									</p>
-									<p>Python y algoritmos de búsqueda</p>
-								</li>
-
-								<li>
-									<p><strong>Gestión de datos de Fórmula 1</strong></p>
-									<p>
-										Aplicación de escritorio de segundo curso para gestionar pilotos,
-										escuderías y países.
-									</p>
-									<p data-caret-end>Visual Basic .NET, Windows Forms y MySQL</p>
-								</li>
-							</ul>
+						<div class="nano-content scrollable-content" data-panel="proyectos.txt" role="region" aria-labelledby="projects-title" tabindex="0" hidden>
+							<ProjectsList />
 						</div>
 						<div class="nano-content" data-panel="formacion.txt" hidden>
-							<div class="grid gap-4">
-								<div>
-									<p><strong>Grado en Ingeniería Informática</strong></p>
-									<p>Universidad de Castilla-La Mancha, Ciudad Real.</p>
-									<p>Intensificación en Ingeniería de Computadores.</p>
-									<p>Finalización prevista en julio de 2027. Nota media de 7,13/10.</p>
-								</div>
-
-								<div>
-									<p><strong>Movilidad Erasmus</strong></p>
-									<p data-caret-end>Università degli Studi di Padova, Italia. 2025–2026.</p>
-								</div>
-							</div>
+							<EducationPanel />
 						</div>
 						<div class="nano-content" data-panel="experiencia.txt" hidden>
-							<div>
-								<p>Labores agrícolas durante campañas de verano.</p>
-								<p data-caret-end>Tareas de operario y peón en fábrica.</p>
-							</div>
+							<ExperiencePanel />
 						</div>
-
-						<div class="nano-content" data-panel="competencias.txt" hidden>
-							<div>
-								<p><strong>Programación:</strong> Java, Python, C++ y Visual Basic .NET</p>
-								<p><strong>Web:</strong> HTML, CSS, JavaScript, Astro y Tailwind CSS</p>
-								<p data-caret-end><strong>Datos y herramientas:</strong> SQL, MySQL, Git y GitHub</p>
-							</div>
+						<div class="nano-content scrollable-content" data-panel="competencias.txt" role="region" aria-labelledby="skills-title" tabindex="0" hidden>
+							<SkillsPanel />
 						</div>
-
 						<div class="nano-content" data-panel="contacto.txt" hidden>
-							<p data-caret-end>GitHub: <a href="https://github.com/JavierGarzas">JavierGarzas</a></p>
+							<ContactPanel />
 						</div>
 						<div class="nano-bar nano-actions">
 							<button type="button" id="nano-open-help" aria-haspopup="dialog" aria-keyshortcuts="G" aria-label="Ayuda">
@@ -219,16 +173,18 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 
 	.portfolio-window {
 		--frame-beige: #ECE9D8;
+		--frame-outer: #DAD6C9;
 		--frame-light: #FFFFFF;
 		--frame-dark: #858276;
 		--frame-edge: #C4C0B4;
+		--section-rule: repeating-linear-gradient(90deg, currentColor 0 0.58rem, transparent 0.58rem 1.4rem);
 
 		--backing-gap: clamp(4px, 0.55vw, 7px);
 
 		width: calc(min(76rem, 100% - 2rem) + var(--backing-gap) * 2);
 		margin: clamp(1rem, 6vh, 4rem) auto;
 		padding-block-end: var(--backing-gap);
-		background: #DAD6C9;
+		background: var(--frame-outer);
 		border-radius: 7px 7px 4px 4px;
 		box-shadow: inset 0 0 0 1px var(--frame-edge), 0 6px 18px #15285233;
 	}
@@ -494,6 +450,10 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 
 	.nano-content .nano-profile-download {
 		display: inline-flex;
+	}
+
+	.nano-content .nano-profile-download,
+	.portfolio-window :global(.portfolio-primary-action) {
 		align-items: center;
 		gap: 0.6em;
 		min-block-size: 44px;
@@ -503,15 +463,16 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		border-radius: 3px;
 		background: #101F55;
 		color: #FFFFFF;
+		cursor: var(--cursor-pointer);
 		font-size: clamp(1rem, 1.6vw, 1.45rem);
 		text-decoration: none;
 	}
 
-	.nano-profile-download:hover {
+	.portfolio-window :global(.portfolio-primary-action:hover) {
 		background: #1B3475;
 	}
 
-	.nano-profile-download:focus-visible {
+	.portfolio-window :global(.portfolio-primary-action:focus-visible) {
 		outline: 2px solid #2363C9;
 		outline-offset: 3px;
 	}
@@ -523,7 +484,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		text-align: center;
 	}
 
-	.nano-profile-photo {
+	.portfolio-window :global(.portfolio-photo-frame) {
 		display: block;
 		inline-size: 100%;
 		block-size: auto;
@@ -566,7 +527,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		margin: 0;
 	}
 
-	.nano-content:not([hidden]) [data-caret-end]::after {
+	.nano-content:not([hidden]) :global([data-caret-end])::after {
 		content: "";
 		display: block;
 		inline-size: 2px;
@@ -576,7 +537,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	}
 
 	@media (prefers-reduced-motion: no-preference) {
-		.nano-content:not([hidden]) [data-caret-end]::after {
+		.nano-content:not([hidden]) :global([data-caret-end])::after {
 			animation: nano-caret-blink 1s step-end infinite;
 		}
 	}
@@ -595,7 +556,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		color: #152852;
 	}
 
-	.nano-content a {
+	.nano-content a:not(.portfolio-primary-action) {
 		color: #152852;
 		text-decoration: underline;
 		cursor: var(--cursor-pointer);
@@ -696,6 +657,36 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	.nano-content {
 		flex: 1;
 		padding: clamp(1rem, 3vw, 2rem);
+	}
+
+	.scrollable-content:not([hidden]) {
+		display: block;
+		min-block-size: 0;
+		max-block-size: clamp(15rem, 62dvh, 40rem);
+		overflow-y: auto;
+		overscroll-behavior-y: contain;
+		scrollbar-gutter: stable;
+		scrollbar-color: #8799AE #DAE5F4;
+	}
+
+	.scrollable-content:focus-visible {
+		outline: 2px solid #2363C9;
+		outline-offset: -2px;
+	}
+
+	@media (min-width: 700px) and (min-height: 28rem) {
+		.portfolio-window.is-maximized:has(.portfolio-workspace:not([hidden]) > .nano-viewer:not([hidden]) > .scrollable-content:not([hidden])) {
+			block-size: calc(100dvh - 1rem);
+		}
+
+		.portfolio-window.is-maximized .portfolio-workspace:has(.nano-viewer:not([hidden]) > .scrollable-content:not([hidden])) {
+			min-block-size: 0;
+			grid-template-rows: minmax(0, 1fr);
+		}
+
+		.portfolio-window.is-maximized .scrollable-content:not([hidden]) {
+			max-block-size: none;
+		}
 	}
 
 	.explorer-files li {
@@ -993,6 +984,8 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	let wheelMode: 'scroll' | 'switched' | undefined;
 
 	viewer?.addEventListener('wheel', (event) => {
+		if (event.target instanceof Element && event.target.closest('.scrollable-content')) return;
+
 		if (
 			event.defaultPrevented || event.ctrlKey || event.metaKey || event.altKey || event.shiftKey ||
 			Math.abs(event.deltaY) <= Math.abs(event.deltaX) || viewer.querySelector('dialog[open]')
