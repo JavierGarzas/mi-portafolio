@@ -1,6 +1,7 @@
 ---
 import ProjectCard from './ProjectCard.astro';
 import nttBata from '../assets/projects/ntt-bata.webp';
+import stm32 from '../assets/projects/stm32.webp';
 import linux from '../assets/projects/linux.webp';
 import cisco from '../assets/projects/cisco.webp';
 import formula from '../assets/projects/formula-1.webp';
@@ -20,10 +21,20 @@ const featured = [
 		],
 	},
 	{
-		title: 'Administración de sistemas Linux',
+		title: 'STM32 · Simulador de estación de carga',
+		description: 'Integré una STM32 Nucleo-F411RE y un ESP32 en un simulador de estación de carga. La STM32 selecciona el modo mediante PWM, muestra el estado en un LCD I²C y controla el servo y el zumbador. El ESP32 mide la señal y devuelve por UART el progreso de la batería simulada.',
+		image: stm32,
+		imageAlt: 'Fotografía de referencia de la Nucleo-F411RE junto a un diagrama del intercambio de señales PWM y UART del proyecto',
+		imageSource: { label: 'Foto de referencia de la placa', url: 'https://dcc-ex.com/reference/hardware/microcontrollers/microcontrollers.html' },
+		tools: [{ name: 'STM32', icon: 'stm32.svg' }, { name: 'C', icon: 'c.svg' }, { name: 'C++', icon: 'cpp.svg' }, { name: 'PlatformIO', icon: 'platformio.svg' }],
+		links: [{ label: 'Ver repositorio de STM32', url: 'https://github.com/JavierGarzas/stm32-f411re-laboratorios' }],
+	},
+	{
+		title: 'Administración Linux · Despliegue de Kubernetes',
 		description: 'En las prácticas de infraestructura trabajé con Docker y preparé una demostración de Kubernetes en Linux. Documenté cómo incorporar nodos al clúster, desplegar Nginx y comprobar el estado del pod con kubectl.',
 		image: linux,
-		imageAlt: 'Extracto de la guía original con los comandos para desplegar y comprobar un pod de Nginx',
+		imageSource: { label: 'Captura de Headlamp · referencia', url: 'https://headlamp.dev/blog/2022/08/04/getting-started-with-headlamp-on-minikube/' },
+		imageAlt: 'Captura de referencia de Headlamp, una interfaz para administrar clústeres de Kubernetes',
 		tools: [{ name: 'Linux', icon: 'linux.svg' }, { name: 'Docker', icon: 'docker.svg' }, { name: 'Kubernetes', icon: 'kubernetes.svg' }],
 		links: [{ label: 'Ver repositorio de Linux', url: 'https://github.com/JavierGarzas/laboratorio-administracion-linux' }],
 	},
@@ -31,27 +42,26 @@ const featured = [
 		title: 'Laboratorios de redes con Cisco',
 		description: 'Diseñé topologías en Cisco Packet Tracer para prácticas de red local, domótica y monitorización. Configuré dispositivos y servicios de red en el entorno simulado y documenté las comprobaciones de conectividad y la consulta de información mediante SNMP.',
 		image: cisco,
-		imageAlt: 'Topología de Cisco Packet Tracer extraída de la memoria original de la práctica de domótica',
+		imageAlt: 'Topología LAN de la práctica de Cisco Packet Tracer, obtenida de su repositorio',
 		tools: [{ name: 'Cisco Packet Tracer', icon: 'cisco.svg' }, { name: 'LAN', icon: 'lan.png' }, { name: 'SNMP', icon: 'snmp.png' }],
 		links: [{ label: 'Ver repositorio de redes', url: 'https://github.com/JavierGarzas/laboratorios-redes-packet-tracer' }],
-	},
-	{
-		title: 'Bases de datos · Gestión de Fórmula 1',
-		description: 'Desarrollamos una aplicación de escritorio para consultar y gestionar pilotos, escuderías y carreras. Trabajé en las clasificaciones por puntos y en la consulta de varias temporadas, usando uniones y agregaciones en MySQL para calcular los resultados.',
-		image: formula,
-		containImage: true,
-		imageAlt: 'Diagrama entidad-relación original de la base de datos de Fórmula 1',
-		tools: [{ name: 'MySQL', icon: 'mysql.svg' }, { name: 'VB.NET', icon: 'visual-basic.svg' }, { name: 'Windows Forms', icon: 'windows.svg' }],
-		links: [{ label: 'Ver repositorio de Fórmula 1', url: 'https://github.com/Fergohh/practica3' }],
 	},
 ];
 
 const more = [
 	{
+		title: 'Bases de datos · Gestión de Fórmula 1',
+		description: 'Desarrollamos una aplicación de escritorio para consultar y gestionar pilotos, escuderías y carreras. Trabajé en las clasificaciones por puntos y en la consulta de varias temporadas, usando uniones y agregaciones en MySQL para calcular los resultados.',
+		image: formula,
+		imageAlt: 'Vista de clasificaciones de la aplicación Windows Forms de Fórmula 1',
+		tools: [{ name: 'MySQL', icon: 'mysql.svg' }, { name: 'VB.NET', icon: 'visual-basic.svg' }, { name: 'Windows Forms', icon: 'windows.svg' }],
+		links: [{ label: 'Ver repositorio de Fórmula 1', url: 'https://github.com/Fergohh/practica3' }],
+	},
+	{
 		title: 'Gestión de activos de datos',
 		description: 'Aplicación por componentes para gestionar activos de datos y consultar su mapa. Colaboré en la documentación de requisitos y definí clases iniciales para solicitudes y administración, con objetos DAO separados del dominio.',
 		image: activos,
-		imageAlt: 'Código Java original de la clase Solicitud del proyecto de gestión de activos',
+		imageAlt: 'Diagrama visual de clases y sus relaciones a partir del modelo Visual Paradigm del equipo',
 		tools: [{ name: 'Java', icon: 'java.svg' }, { name: 'Maven', icon: 'maven.svg' }, { name: 'UML', icon: 'uml.svg' }],
 		links: [{ label: 'Ver repositorio del equipo', url: 'https://github.com/JoseCarlosFdez/ISO24-ISO2-B01' }],
 	},
@@ -59,7 +69,7 @@ const more = [
 		title: 'Solucionador de Sokoban',
 		description: 'Modelé cada tablero como un estado con la posición del jugador, las cajas y los objetivos. Implementé estrategias de búsqueda en grafos y una heurística de distancia de Manhattan para encontrar secuencias de movimientos que resuelvan los niveles.',
 		image: sokoban,
-		imageAlt: 'Tablero de prueba y salida real del programa Sokoban al ejecutar una búsqueda en anchura',
+		imageAlt: 'Tableros inicial y resuelto a partir de una ejecución real de la búsqueda en anchura de Sokoban',
 		tools: [{ name: 'Python', icon: 'python.svg' }],
 	},
 ];
@@ -91,7 +101,7 @@ const more = [
 		padding-block-end: 0.45rem;
 		background: var(--section-rule) bottom left / 100% 1px no-repeat;
 		color: inherit;
-		font-size: clamp(1.3rem, 3.8vw, 2.45rem);
+		font-size: clamp(1.3rem, calc(1.14rem + 1.5vw), 2.45rem);
 		line-height: 1.2;
 	}
 

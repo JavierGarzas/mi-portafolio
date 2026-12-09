@@ -7,26 +7,31 @@ interface Props {
 	description: string;
 	image: ImageMetadata;
 	imageAlt: string;
-	containImage?: boolean;
+	imageSource?: { label: string; url: string };
 	tools: { name: string; icon: string }[];
 	links?: { label: string; url: string }[];
 }
 
-const { title, description, image, imageAlt, containImage = false, tools, links = [] } = Astro.props;
+const { title, description, image, imageAlt, imageSource, tools, links = [] } = Astro.props;
 const iconRoot = import.meta.env.BASE_URL.replace(/\/$/, '') + '/project-icons/';
 ---
 
 <article class="project-card">
-	<div class="portfolio-photo-frame">
-		<Image
-			src={image}
-			alt={imageAlt}
-			width={Math.min(800, image.width)}
-			loading="lazy"
-			decoding="async"
-			class:list={['project-preview', { 'project-preview--contained': containImage }]}
-		/>
-	</div>
+	<figure class="project-media">
+		<div class="portfolio-photo-frame">
+			<Image
+				src={image}
+				alt={imageAlt}
+				width={Math.min(800, image.width)}
+				loading="lazy"
+				decoding="async"
+				class="project-preview"
+			/>
+		</div>
+		{imageSource && (
+			<figcaption><a href={imageSource.url}>{imageSource.label}</a></figcaption>
+		)}
+	</figure>
 	<div class="project-copy">
 		<h3>{title}</h3>
 		<p>{description}</p>
@@ -69,10 +74,15 @@ const iconRoot = import.meta.env.BASE_URL.replace(/\/$/, '') + '/project-icons/'
 		object-position: left center;
 	}
 
-	.project-preview--contained {
-		background: #FFFFFF;
-		object-fit: contain;
-		object-position: center;
+	.project-media {
+		margin: 0;
+		min-inline-size: 0;
+	}
+
+	.project-media figcaption {
+		margin-block-start: 0.45rem;
+		font-size: 0.75rem;
+		overflow-wrap: anywhere;
 	}
 
 	.project-copy {
@@ -86,13 +96,13 @@ const iconRoot = import.meta.env.BASE_URL.replace(/\/$/, '') + '/project-icons/'
 		padding-block-end: 0.3rem;
 		background: var(--project-divider) bottom left / 100% 1px no-repeat;
 		color: inherit;
-		font-size: clamp(1.15rem, 3cqi, 1.8rem);
+		font-size: clamp(1.15rem, calc(1rem + 1.16cqi), 1.8rem);
 		line-height: 1.2;
 	}
 
 	p {
 		margin: 0.5rem 0 0;
-		font-size: clamp(0.9rem, 1.65cqi, 1.0625rem);
+		font-size: clamp(0.9rem, calc(0.83rem + 0.34cqi), 1.0625rem);
 		line-height: 1.5;
 		cursor: var(--cursor-text);
 	}
@@ -141,13 +151,15 @@ const iconRoot = import.meta.env.BASE_URL.replace(/\/$/, '') + '/project-icons/'
 		font-size: 0.85rem;
 	}
 
-	.project-links a {
+	.project-links a,
+	.project-media a {
 		color: inherit;
 		text-decoration: underline;
 		cursor: var(--cursor-pointer);
 	}
 
-	.project-links a:focus-visible {
+	.project-links a:focus-visible,
+	.project-media a:focus-visible {
 		outline: 2px solid #2363C9;
 		outline-offset: 2px;
 	}

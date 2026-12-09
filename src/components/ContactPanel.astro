@@ -27,9 +27,10 @@ const mailto = 'mailto:' + email;
 		</div>
 		<div>
 			<dt>Localidad:</dt>
-			<dd data-caret-end>Daimiel, Ciudad Real</dd>
+			<dd>Daimiel, Ciudad Real</dd>
 		</div>
 	</dl>
+	<div class="contact-caret" aria-hidden="true" data-caret-end></div>
 </section>
 
 <script>
@@ -80,13 +81,14 @@ const mailto = 'mailto:' + email;
 
 	h2 {
 		margin-block-end: 0.6rem;
-		font-size: clamp(2rem, 5cqi, 3.75rem);
+		font-size: clamp(2rem, calc(1.72rem + 2.55cqi), 3.75rem);
 		line-height: 1.15;
 	}
 
 	p,
-	dl {
-		font-size: clamp(1rem, 1.85cqi, 1.4rem);
+	dl,
+	.contact-caret {
+		font-size: clamp(1rem, calc(0.95rem + 0.5cqi), 1.4rem);
 		line-height: 1.45;
 	}
 
