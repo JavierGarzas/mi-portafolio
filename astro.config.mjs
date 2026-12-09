@@ -8,7 +8,8 @@ import tailwindcss from '@tailwindcss/vite';
 
 // https://astro.build/config
 export default defineConfig({
-  site: 'https://example.com',
+  site: 'https://javiergarzas.github.io',
+  base: '/mi-portafolio',
   integrations: [mdx(), sitemap()],
 
   fonts: [

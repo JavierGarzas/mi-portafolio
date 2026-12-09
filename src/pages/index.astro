@@ -4,6 +4,7 @@ import BaseHead from '../components/BaseHead.astro';
 import ContactPanel from '../components/ContactPanel.astro';
 import EducationPanel from '../components/EducationPanel.astro';
 import ExperiencePanel from '../components/ExperiencePanel.astro';
+import PortfolioDesktop from '../components/PortfolioDesktop.astro';
 import ProjectsList from '../components/ProjectsList.astro';
 import SkillsPanel from '../components/SkillsPanel.astro';
 import foto from '../content/arco.jpeg';
@@ -25,13 +26,14 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 				window.addEventListener("load", () => document.body.classList.remove("is-loading"), { once: true });
 			}
 		</script>
+		<PortfolioDesktop />
 		<div class="portfolio-window is-maximized" id="portfolio-window">
 			<div class="portfolio-titlebar">
-				<a class="window-control titlebar-cv" href={cvUrl} download aria-label="CV, descargar currículum">CV</a>
+				<a class="window-control titlebar-cv" href={cvUrl} download>Descargar CV</a>
 				<span class="portfolio-title">Portafolio de Javier</span>
 				<div class="window-controls" role="group" aria-label="Controles de la ventana">
 					<button type="button" class="window-control window-control--minimize" id="portfolio-minimize"
-						aria-controls="portfolio-workspace" aria-expanded="true" aria-label="Minimizar ventana" title="Minimizar ventana"></button>
+						aria-controls="portfolio-window" aria-label="Minimizar ventana" title="Minimizar ventana"></button>
 					<button type="button" class="window-control window-control--maximize" id="portfolio-maximize"
 						aria-controls="portfolio-window" aria-label="Restaurar tamaño" title="Restaurar tamaño"></button>
 					<button type="button" class="window-control window-control--close" id="portfolio-close"
@@ -156,9 +158,6 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 					</section>
 				</div>
 		</div>
-		<button type="button" class="portfolio-reopen" id="portfolio-reopen" aria-controls="portfolio-window" hidden>
-			Abrir portafolio
-		</button>
 	</body>
 </html>
 
@@ -172,6 +171,8 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	}
 
 	.portfolio-window {
+		position: relative;
+		z-index: 1;
 		--frame-beige: #ECE9D8;
 		--frame-outer: #DAD6C9;
 		--frame-light: #FFFFFF;
@@ -228,7 +229,9 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		translate: 0 -50%;
 		display: grid;
 		place-items: center;
-		inline-size: 2.75rem;
+		inline-size: auto;
+		padding-inline: 0.45rem;
+		white-space: nowrap;
 		flex: none;
 		font-size: 0.75rem;
 		text-decoration: none;
@@ -326,22 +329,21 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		flex: 1;
 	}
 
-	.portfolio-reopen {
-		display: block;
-		margin: clamp(1rem, 6vh, 4rem) auto;
-		padding: 0.45rem 0.85rem;
-		color: #FFFFFF;
-		background: #2363C9;
-		border: 1px solid #16458F;
-		border-radius: 4px;
-		box-shadow: inset 1px 1px #75A4EE;
-		font: bold 1rem/1.3 Tahoma, Verdana, sans-serif;
-		cursor: var(--cursor-pointer);
+	.portfolio-window[hidden] {
+		display: none;
 	}
 
-	.portfolio-reopen:focus-visible {
-		outline: 2px solid #16458F;
-		outline-offset: 3px;
+	.portfolio-window:not(.is-maximized) {
+		width: min(76rem, calc(100% - 8rem));
+		margin-block: clamp(1.25rem, 8vh, 5rem) 1rem;
+		margin-inline: max(7rem, calc((100% - 76rem) / 2)) 1rem;
+	}
+
+	@media (max-width: 600px) {
+		.portfolio-window:not(.is-maximized) {
+			width: calc(100% - 1rem);
+			margin: 10.75rem auto 0.5rem;
+		}
 	}
 
 	@media (max-width: 460px) {
@@ -867,42 +869,97 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 
 <script>
 	const portfolioWindow = document.querySelector<HTMLElement>('#portfolio-window');
-	const workspace = document.querySelector<HTMLElement>('#portfolio-workspace');
 	const minimize = document.querySelector<HTMLButtonElement>('#portfolio-minimize');
 	const maximize = document.querySelector<HTMLButtonElement>('#portfolio-maximize');
 	const close = document.querySelector<HTMLButtonElement>('#portfolio-close');
-	const reopen = document.querySelector<HTMLButtonElement>('#portfolio-reopen');
+	const desktop = document.querySelector<HTMLElement>('#portfolio-desktop');
+	const desktopFolder = document.querySelector<HTMLButtonElement>('#desktop-portfolio');
+	const trash = document.querySelector<HTMLButtonElement>('#desktop-trash');
+	const trashDialog = document.querySelector<HTMLDialogElement>('#desktop-trash-dialog');
 
-	if (portfolioWindow && workspace && minimize && maximize && close && reopen) {
-		const setMinimized = (minimized: boolean) => {
-			workspace.hidden = minimized;
-			minimize.setAttribute('aria-expanded', String(!minimized));
-			const label = minimized ? 'Restaurar ventana' : 'Minimizar ventana';
-			minimize.setAttribute('aria-label', label);
-			minimize.title = label;
+	function onDesktopActivate(button: HTMLButtonElement, activate: () => void) {
+		button.addEventListener('dblclick', activate);
+		button.addEventListener('click', (event) => {
+			const isTouch = event instanceof PointerEvent && ['touch', 'pen'].includes(event.pointerType);
+			if (event.detail === 0 || isTouch) activate();
+		});
+	}
+
+	if (portfolioWindow && minimize && maximize && close && desktop && desktopFolder) {
+		const syncDesktop = () => {
+			const isMaximized = portfolioWindow.classList.contains('is-maximized');
+			desktop.hidden = isMaximized && !portfolioWindow.hidden && !portfolioWindow.inert;
+			desktopFolder.hidden = desktop.hidden;
+			desktopFolder.setAttribute('aria-disabled', String(!portfolioWindow.hidden));
 		};
 
-		minimize.addEventListener('click', () => setMinimized(!workspace.hidden));
-
-		maximize.addEventListener('click', () => {
-			const maximized = portfolioWindow.classList.toggle('is-maximized');
-			setMinimized(false);
+		const setMaximized = (maximized: boolean) => {
+			portfolioWindow.classList.toggle('is-maximized', maximized);
 			const label = maximized ? 'Restaurar tamaño' : 'Maximizar ventana';
 			maximize.setAttribute('aria-label', label);
 			maximize.title = label;
-		});
+		};
 
-		close.addEventListener('click', () => {
+		const hideWindow = () => {
 			portfolioWindow.hidden = true;
-			reopen.hidden = false;
-			reopen.focus();
+			portfolioWindow.inert = false;
+			syncDesktop();
+			desktopFolder.focus();
+		};
+
+		minimize.addEventListener('click', async () => {
+			if (portfolioWindow.inert || portfolioWindow.hidden) return;
+			if (matchMedia('(prefers-reduced-motion: reduce)').matches) {
+				hideWindow();
+				return;
+			}
+
+			portfolioWindow.inert = true;
+			syncDesktop();
+
+			const from = portfolioWindow.getBoundingClientRect();
+			const target = desktopFolder.getBoundingClientRect();
+			const x = target.x + target.width / 2 - (from.x + from.width / 2);
+			const y = target.y + target.height / 2 - (from.y + from.height / 2);
+			const scale = 0.6 * Math.min(target.width / from.width, target.height / from.height);
+			const motion = portfolioWindow.animate(
+				[
+					{ transform: 'none', opacity: 1 },
+					{ transform: `translate(${x}px, ${y}px) scale(${scale})`, opacity: 0.15 },
+				],
+				{ duration: 240, easing: 'cubic-bezier(0.23, 1, 0.32, 1)', fill: 'forwards' },
+			);
+
+			try {
+				await motion.finished;
+			} finally {
+				hideWindow();
+				motion.cancel();
+			}
 		});
 
-		reopen.addEventListener('click', () => {
+		maximize.addEventListener('click', () => {
+			setMaximized(!portfolioWindow.classList.contains('is-maximized'));
+			syncDesktop();
+		});
+
+		close.addEventListener('click', hideWindow);
+
+		onDesktopActivate(desktopFolder, () => {
+			if (!portfolioWindow.hidden) return;
 			portfolioWindow.hidden = false;
-			reopen.hidden = true;
-			setMinimized(false);
+			setMaximized(true);
+			syncDesktop();
 			minimize.focus();
+		});
+	}
+
+
+	if (trash && trashDialog) {
+		onDesktopActivate(trash, () => {
+			if (trashDialog.open) return;
+			trash.focus();
+			trashDialog.showModal();
 		});
 	}
 

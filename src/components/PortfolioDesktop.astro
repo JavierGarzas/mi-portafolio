@@ -1,0 +1,210 @@
+<section id="portfolio-desktop" class="portfolio-desktop" aria-label="Escritorio del portafolio" hidden>
+	<div class="desktop-shortcuts">
+		<button type="button" class="desktop-shortcut" id="desktop-trash" aria-haspopup="dialog" aria-controls="desktop-trash-dialog">
+			<span class="trash-icon" aria-hidden="true"><span>♻︎</span></span>
+			<span class="shortcut-label">Papelera</span>
+		</button>
+		<button type="button" class="desktop-shortcut" id="desktop-portfolio" aria-controls="portfolio-window" hidden>
+			<span class="desktop-folder-icon" aria-hidden="true"></span>
+			<span class="shortcut-label">mi-portafolio</span>
+		</button>
+	</div>
+	<dialog class="trash-dialog" id="desktop-trash-dialog" aria-labelledby="trash-question">
+		<div class="trash-dialog-title">Papelera</div>
+		<div class="trash-dialog-content">
+			<p id="trash-question">¿Seguro que quieres borrar mi portafolio?</p>
+			<form method="dialog">
+				<button type="submit" autofocus>No</button>
+				<button type="submit">La verdad que no</button>
+			</form>
+		</div>
+	</dialog>
+</section>
+
+<style>
+	.portfolio-desktop {
+		position: absolute;
+		inset: 0 0 auto;
+		font: 0.875rem/1.35 Tahoma, Verdana, sans-serif;
+	}
+
+	.portfolio-desktop::before {
+		content: "";
+		position: fixed;
+		inset: 0;
+		background: #346EB9 url("../assets/escritorio.webp") center / cover no-repeat;
+		pointer-events: none;
+	}
+
+	.desktop-shortcuts {
+		position: relative;
+		display: grid;
+		justify-items: center;
+		gap: 0.45rem;
+		inline-size: 6rem;
+		margin: 0.75rem 0 0 0.5rem;
+	}
+
+	.desktop-shortcut {
+		display: grid;
+		justify-items: center;
+		align-content: center;
+		gap: 0.35rem;
+		inline-size: 100%;
+		padding: 0.35rem 0.2rem;
+		border: 1px solid transparent;
+		border-radius: 2px;
+		background: transparent;
+		color: #FFFFFF;
+		font: inherit;
+		font-size: 0.8125rem;
+		cursor: var(--cursor-pointer);
+		touch-action: manipulation;
+		user-select: none;
+	}
+
+	.desktop-shortcut[hidden] {
+		display: none;
+	}
+
+	.desktop-shortcut:hover,
+	.desktop-shortcut:focus {
+		border-color: #DFEFFF;
+		background-color: #10366D80;
+	}
+
+	.desktop-shortcut:focus-visible {
+		outline: 2px solid #FFFFFF;
+		outline-offset: 2px;
+	}
+
+	.shortcut-label {
+		padding: 0.04rem 0.25rem 0.1rem;
+		border-radius: 2px;
+		background: #10223CC7;
+		overflow-wrap: anywhere;
+	}
+
+	.trash-icon {
+		position: relative;
+		display: grid;
+		place-items: center;
+		inline-size: 2rem;
+		block-size: 1.8rem;
+		margin-block-start: 0.45rem;
+		border: 1px solid #456780;
+		border-radius: 0.2rem 0.2rem 0.38rem 0.38rem;
+		background: linear-gradient(90deg, #90A9BE 0, #F5FAFE 22%, #DAE9F3 55%, #9CB5CB);
+		color: #1B603B;
+		font: 1.125rem/1 "Segoe UI Symbol", sans-serif;
+		box-shadow: 1px 2px 2px #122A4C75;
+	}
+
+	.trash-icon::before {
+		content: "";
+		position: absolute;
+		inset: -0.3rem -0.17rem auto;
+		block-size: 0.42rem;
+		border: 1px solid #456780;
+		border-radius: 3px 3px 2px 2px;
+		background: linear-gradient(#FAFCFF, #A9C0D4);
+	}
+
+	.trash-icon::after {
+		content: "";
+		position: absolute;
+		inset: -0.52rem 36% auto;
+		block-size: 0.22rem;
+		border: 1px solid #456780;
+		border-radius: 2px 2px 0 0;
+		background: #DDEAF6;
+	}
+
+	.desktop-folder-icon {
+		position: relative;
+		inline-size: 2.45rem;
+		block-size: 1.65rem;
+		margin-block-start: 0.6rem;
+		border: 1px solid #835A14;
+		border-radius: 2px;
+		background: linear-gradient(160deg, #FFF1AE, #FFD55E 54%, #E6A735);
+		box-shadow: inset 1px 1px #FFF7D6, inset -1px -1px #B5781E, 1px 2px 2px #122A4C75;
+	}
+
+	.desktop-folder-icon::before {
+		content: "";
+		position: absolute;
+		inset: -0.38rem auto auto -1px;
+		inline-size: 1.1rem;
+		block-size: 0.38rem;
+		border: 1px solid #835A14;
+		border-block-end: 0;
+		border-radius: 3px 4px 0 0;
+		background: #FFE184;
+	}
+
+	.trash-dialog {
+		position: fixed;
+		inset: 0;
+		margin: auto;
+		block-size: fit-content;
+		max-block-size: calc(100dvh - 2rem);
+		overflow: auto;
+		inline-size: min(25rem, calc(100vw - 2rem));
+		max-inline-size: 100%;
+		box-sizing: border-box;
+		padding: 0;
+		border: 2px solid #16458F;
+		border-radius: 5px;
+		background: #ECE9D8;
+		color: #152852;
+		box-shadow: 0 6px 24px #10223C60;
+	}
+
+	.trash-dialog::backdrop {
+		background: #101E3960;
+	}
+
+	.trash-dialog-title {
+		padding: 0.35rem 0.75rem;
+		background: #2363C9;
+		color: #FFFFFF;
+		font-weight: bold;
+	}
+
+	.trash-dialog-content {
+		padding: 1rem;
+	}
+
+	.trash-dialog p {
+		margin: 0 0 1rem;
+		font-size: 1rem;
+	}
+
+	.trash-dialog form {
+		display: flex;
+		flex-wrap: wrap;
+		justify-content: flex-end;
+		gap: 0.5rem;
+	}
+
+	.trash-dialog button {
+		padding: 0.45rem 0.75rem;
+		border: 1px solid #536D91;
+		border-radius: 3px;
+		background: #FCFAF1;
+		box-shadow: inset 1px 1px #FFFFFF, inset -1px -1px #C4C0B4;
+		color: inherit;
+		font: inherit;
+		cursor: var(--cursor-pointer);
+	}
+
+	.trash-dialog button:hover {
+		background: #DCE9FA;
+	}
+
+	.trash-dialog button:focus-visible {
+		outline: 2px solid #2363C9;
+		outline-offset: 2px;
+	}
+</style>
