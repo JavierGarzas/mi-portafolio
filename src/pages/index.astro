@@ -50,14 +50,14 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 							<ul class="explorer-files" role="list">
 								<li>
 									<button type="button" data-file="sobre-mi.txt" aria-current="true">
-										Sobre-mi.txt
+										Sobre-mí.txt
 									</button>
 								</li>
 								<li>
 									<button type="button" data-file="proyectos.txt">Proyectos.txt</button>
 								</li>
 								<li>
-									<button type="button" data-file="formacion.txt">Formacion.txt</button>
+									<button type="button" data-file="formacion.txt">Formación.txt</button>
 								</li>
 								<li>
 									<button type="button" data-file="experiencia.txt">Experiencia.txt</button>
@@ -72,17 +72,17 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 						</details>
 					</aside>
 					<section class="nano-viewer" aria-label="Visor de texto" tabindex="0">
-						<div class="nano-bar" id="nano-filename" aria-live="polite">Sobre-mi.txt</div>
+						<div class="nano-bar" id="nano-filename" aria-live="polite">Sobre-mí.txt</div>
 						<div class="nano-content" data-panel="sobre-mi.txt" role="region" aria-labelledby="nano-profile-title" tabindex="0">
 							<section class="nano-profile" aria-labelledby="nano-profile-title">
 								<header class="nano-profile-heading">
-									<h1 id="nano-profile-title">Javier Garzas Calero</h1>
+									<h1 id="nano-profile-title">{SITE_TITLE}</h1>
 									<p class="nano-profile-subtitle">Estudiante de Ingeniería Informática · UCLM</p>
 								</header>
 								<div class="nano-profile-bio">
-									<p>Mi objetivo como estudiante de ingeniería informática es construir un camino profesional exitoso aprendiendo en cada parte de este, por eso tengo como primera meta comenzar mi carrera laboral con prácticas o un puesto junior en el sector de la tecnología.</p>
+									<p>Mi objetivo como estudiante de ingeniería informática es construir un camino profesional exitoso aprendiendo en cada parte de este. Por eso tengo como primera meta comenzar mi carrera laboral con prácticas o un puesto júnior en el sector de la tecnología.</p>
 									<p>Cuento con un gran compromiso, una buena comunicación en equipos, potenciada a lo largo de mi trayectoria, y un fuerte interés por explorar nuevas tecnologías y herramientas. Además, tengo experiencia participando en proyectos de desarrollo, bases de datos e infraestructura.</p>
-									<p>La constancia y la pasión por las cosas que hago adquiridas por las aficiones que desarrollo, como la música (guitarra) y los deportes de equipo, complementan el perfil de un futuro profesional preparado, seguro y con ganas de incorporarse al mundo profesional.</p>
+									<p>La constancia y la pasión por las cosas que hago, adquiridas por las aficiones que desarrollo —como la música (guitarra) y los deportes de equipo—, complementan el perfil de un futuro profesional preparado, seguro y con ganas de incorporarse al mundo profesional.</p>
 								</div>
 								<a class="nano-profile-download portfolio-primary-action" href={cvUrl} download>
 									Descargar currículum
@@ -90,7 +90,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 								<figure class="nano-profile-portrait">
 									<Image
 										src={profilePhoto}
-										alt="Retrato de Javier Garzas Calero"
+										alt={"Retrato de " + SITE_TITLE}
 										width={360}
 										loading="eager"
 										decoding="async"
@@ -100,7 +100,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 								</figure>
 								<div class="nano-profile-languages">
 									<h2>Idiomas</h2>
-									<p data-caret-end>inglés B1 (Trinity), italiano A2 y francés básico.</p>
+									<p data-caret-end>Inglés B1 (Trinity), italiano A2 y francés básico.</p>
 								</div>
 							</section>
 						</div>
