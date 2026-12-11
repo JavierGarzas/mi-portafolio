@@ -22,6 +22,10 @@ const mailto = 'mailto:' + email;
 			<dd><a href="https://github.com/JavierGarzas">JavierGarzas</a></dd>
 		</div>
 		<div>
+			<dt>LinkedIn:</dt>
+			<dd><a href="https://www.linkedin.com/in/javier-garzás-calero-4b18563a9/">Javier Garzás Calero</a></dd>
+		</div>
+		<div>
 			<dt>Teléfono:</dt>
 			<dd>699 264 603</dd>
 		</div>
@@ -129,12 +133,18 @@ const mailto = 'mailto:' + email;
 
 	.contact-details {
 		display: grid;
-		grid-template-columns: repeat(3, minmax(0, 1fr));
+		grid-template-columns: repeat(4, minmax(0, 1fr));
 		gap: 0.9rem 1.25rem;
 		margin-block-start: clamp(1.25rem, 3cqi, 2rem);
 		padding-block-start: clamp(0.9rem, 2.3cqi, 1.6rem);
 		background: var(--section-rule) top left / 100% 1px no-repeat;
 		overflow-wrap: anywhere;
+	}
+
+	@container (max-width: 46rem) {
+		.contact-details {
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+		}
 	}
 
 	@container (max-width: 32rem) {
