@@ -169,4 +169,16 @@ const iconRoot = import.meta.env.BASE_URL.replace(/\/$/, '') + '/project-icons/'
 			grid-template-columns: minmax(0, 1fr);
 		}
 	}
+
+	@container (max-width: 28rem) {
+		p {
+			font-size: 0.9375rem;
+		}
+
+		.project-links a {
+			display: inline-flex;
+			align-items: center;
+			min-block-size: 2.75rem;
+		}
+	}
 </style>

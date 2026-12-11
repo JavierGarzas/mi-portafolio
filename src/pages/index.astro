@@ -73,22 +73,20 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 					</aside>
 					<section class="nano-viewer" aria-label="Visor de texto" tabindex="0">
 						<div class="nano-bar" id="nano-filename" aria-live="polite">Sobre-mi.txt</div>
-						<div class="nano-content" data-panel="sobre-mi.txt">
+						<div class="nano-content" data-panel="sobre-mi.txt" role="region" aria-labelledby="nano-profile-title" tabindex="0">
 							<section class="nano-profile" aria-labelledby="nano-profile-title">
-								<div class="nano-profile-intro">
-									<header>
-										<h1 id="nano-profile-title">Javier Garzas Calero</h1>
-										<p class="nano-profile-subtitle">Estudiante de Ingeniería Informática · UCLM</p>
-									</header>
-									<div class="nano-profile-bio">
-										<p>Mi objetivo como estudiante de ingeniería informática es construir un camino profesional exitoso aprendiendo en cada parte de este, por eso tengo como primera meta comenzar mi carrera laboral con prácticas o un puesto junior en el sector de la tecnología.</p>
-										<p>Cuento con un gran compromiso, una buena comunicación en equipos, potenciada a lo largo de mi trayectoria, y un fuerte interés por explorar nuevas tecnologías y herramientas. Además, tengo experiencia participando en proyectos de desarrollo, bases de datos e infraestructura.</p>
-										<p>La constancia y la pasión por las cosas que hago adquiridas por las aficiones que desarrollo, como la música (guitarra) y los deportes de equipo, complementan el perfil de un futuro profesional preparado, seguro y con ganas de incorporarse al mundo profesional.</p>
-									</div>
-									<a class="nano-profile-download portfolio-primary-action" href={cvUrl} download>
-										Descargar currículum	
-									</a>
+								<header class="nano-profile-heading">
+									<h1 id="nano-profile-title">Javier Garzas Calero</h1>
+									<p class="nano-profile-subtitle">Estudiante de Ingeniería Informática · UCLM</p>
+								</header>
+								<div class="nano-profile-bio">
+									<p>Mi objetivo como estudiante de ingeniería informática es construir un camino profesional exitoso aprendiendo en cada parte de este, por eso tengo como primera meta comenzar mi carrera laboral con prácticas o un puesto junior en el sector de la tecnología.</p>
+									<p>Cuento con un gran compromiso, una buena comunicación en equipos, potenciada a lo largo de mi trayectoria, y un fuerte interés por explorar nuevas tecnologías y herramientas. Además, tengo experiencia participando en proyectos de desarrollo, bases de datos e infraestructura.</p>
+									<p>La constancia y la pasión por las cosas que hago adquiridas por las aficiones que desarrollo, como la música (guitarra) y los deportes de equipo, complementan el perfil de un futuro profesional preparado, seguro y con ganas de incorporarse al mundo profesional.</p>
 								</div>
+								<a class="nano-profile-download portfolio-primary-action" href={cvUrl} download>
+									Descargar currículum
+								</a>
 								<figure class="nano-profile-portrait">
 									<Image
 										src={profilePhoto}
@@ -109,16 +107,16 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 						<div class="nano-content scrollable-content" data-panel="proyectos.txt" role="region" aria-labelledby="projects-title" tabindex="0" hidden>
 							<ProjectsList />
 						</div>
-						<div class="nano-content" data-panel="formacion.txt" hidden>
+						<div class="nano-content" data-panel="formacion.txt" role="region" aria-labelledby="education-title" tabindex="0" hidden>
 							<EducationPanel />
 						</div>
-						<div class="nano-content" data-panel="experiencia.txt" hidden>
+						<div class="nano-content" data-panel="experiencia.txt" role="region" aria-labelledby="experience-title" tabindex="0" hidden>
 							<ExperiencePanel />
 						</div>
 						<div class="nano-content scrollable-content" data-panel="competencias.txt" role="region" aria-labelledby="skills-title" tabindex="0" hidden>
 							<SkillsPanel />
 						</div>
-						<div class="nano-content" data-panel="contacto.txt" hidden>
+						<div class="nano-content" data-panel="contacto.txt" role="region" aria-labelledby="contact-title" tabindex="0" hidden>
 							<ContactPanel />
 						</div>
 						<div class="nano-bar nano-actions">
@@ -346,30 +344,6 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		}
 	}
 
-	@media (max-width: 460px) {
-		.portfolio-titlebar {
-			display: flex;
-			align-items: center;
-			justify-content: space-between;
-			gap: 0.45rem;
-			padding-inline: 0.5rem;
-			text-align: left;
-		}
-
-		.portfolio-title {
-			min-inline-size: 0;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-		}
-
-		.titlebar-cv,
-		.window-controls {
-			position: static;
-			translate: none;
-		}
-	}
-
 	.portfolio-workspace {
 		display: grid;
 		margin: var(--backing-gap) var(--backing-gap) 0;
@@ -423,16 +397,15 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	.nano-profile {
 		display: grid;
 		grid-template-columns: minmax(0, 1fr) clamp(7rem, 17vw, 16.5rem);
+		grid-template-areas: "heading portrait" "bio portrait" "download portrait" "languages languages";
 		align-items: start;
-		gap: clamp(1.25rem, 3vw, 3rem);
+		gap: clamp(1rem, 2.3vw, 2rem) clamp(1.25rem, 3vw, 3rem);
 		inline-size: 100%;
 		min-inline-size: 0;
 	}
 
-	.nano-profile-intro {
-		display: grid;
-		justify-items: start;
-		gap: clamp(1rem, 2.3vw, 2rem);
+	.nano-profile-heading {
+		grid-area: heading;
 	}
 
 	.nano-profile :is(h1, h2) {
@@ -452,6 +425,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	}
 
 	.nano-profile-bio {
+		grid-area: bio;
 		display: grid;
 		gap: 0.75em;
 		max-inline-size: 74ch;
@@ -459,6 +433,8 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	}
 
 	.nano-content .nano-profile-download {
+		grid-area: download;
+		justify-self: start;
 		display: inline-flex;
 	}
 
@@ -488,6 +464,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	}
 
 	.nano-profile-portrait {
+		grid-area: portrait;
 		justify-self: end;
 		inline-size: 100%;
 		margin: 0;
@@ -510,7 +487,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	}
 
 	.nano-profile-languages {
-		grid-column: 1 / -1;
+		grid-area: languages;
 		padding-block-start: 1rem;
 		background: repeating-linear-gradient(
 			90deg, currentColor 0 0.6em, transparent 0.6em 1.2em
@@ -521,16 +498,6 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 	.nano-profile-languages h2 {
 		margin: 0 0 0.35rem;
 		font-size: clamp(1.25rem, calc(1.05rem + 1.15vw), 2rem);
-	}
-
-	@media (max-width: 520px) {
-		.nano-profile {
-			grid-template-columns: minmax(0, 1fr);
-		}
-
-		.nano-profile-portrait {
-			max-inline-size: 10rem;
-		}
 	}
 
 	.nano-content p {
@@ -597,25 +564,6 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		cursor: var(--cursor-pointer);
 	}
 
-	@media (max-width: 699px) {
-		.explorer-files {
-			display: grid;
-			grid-template-columns: repeat(2, minmax(0, 1fr));
-			gap: 0.25rem;
-		}
-
-		.explorer-files li {
-			padding: 0;
-		}
-
-		.explorer-files button {
-			min-height: 44px;
-			padding: 0.25rem 0.4rem;
-			font-size: 0.875rem;
-			overflow-wrap: anywhere;
-		}
-	}
-
 	.explorer-heading {
 		display: flex;
 		align-items: center;
@@ -680,7 +628,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		scrollbar-color: #8799AE #DAE5F4;
 	}
 
-	.scrollable-content:focus-visible {
+	.nano-content:focus-visible {
 		outline: 2px solid #2363C9;
 		outline-offset: -2px;
 	}
@@ -840,6 +788,172 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		justify-self: start;
 		gap: 0.4rem;
 	}
+
+	@media (max-width: 699px) {
+		.portfolio-titlebar {
+			display: grid;
+			grid-template-columns: minmax(0, 1fr) auto;
+			grid-template-areas: "title controls" "download controls";
+			gap: 0.25rem 0.5rem;
+			padding: 0.4rem 0.5rem;
+			text-align: left;
+		}
+
+		.portfolio-title {
+			grid-area: title;
+			font-size: clamp(0.9rem, 3.8vw, 1.075rem);
+		}
+
+		.titlebar-cv,
+		.window-controls {
+			position: static;
+			translate: none;
+		}
+
+		.titlebar-cv {
+			grid-area: download;
+			justify-self: start;
+			min-block-size: 1.75rem;
+		}
+
+		.window-controls {
+			grid-area: controls;
+			align-self: center;
+			gap: 0.25rem;
+		}
+
+		.window-controls .window-control {
+			inline-size: clamp(2rem, 10vw, 2.5rem);
+			block-size: 2.5rem;
+		}
+
+		.portfolio-workspace {
+			--workspace-rows: auto minmax(0, 1fr);
+			padding: 3px;
+		}
+
+		.portfolio-explorer {
+			padding: 0.25rem 0.45rem 0.4rem;
+		}
+
+		.explorer-heading {
+			min-block-size: 2.25rem;
+		}
+
+		.explorer-files {
+			display: grid;
+			grid-template-columns: repeat(2, minmax(0, 1fr));
+			gap: 0.15rem 0.25rem;
+			margin-block-start: 0.2rem;
+		}
+
+		.explorer-files button {
+			--file-icon-inset: 0.35rem;
+			gap: 0.35rem;
+			min-block-size: 2.75rem;
+			font-size: 0.875rem;
+			overflow-wrap: anywhere;
+		}
+
+		.nano-content {
+			padding: clamp(0.75rem, 3.5vw, 1.25rem);
+		}
+
+		.nano-profile {
+			grid-template-columns: minmax(0, 1fr) clamp(4.5rem, 21vw, 8rem);
+			grid-template-areas:
+				"heading portrait"
+				"bio bio"
+				"download download"
+				"languages languages";
+			gap: 1rem 0.75rem;
+		}
+
+		.nano-profile h1 {
+			font-size: clamp(1.35rem, 5.4vw, 2.4rem);
+		}
+
+		.nano-profile-subtitle {
+			font-size: clamp(0.9rem, 3.7vw, 1.2rem);
+		}
+
+		.nano-profile-portrait figcaption {
+			font-size: 0.7rem;
+		}
+	}
+
+	@media (min-width: 520px) and (max-width: 699px) {
+		.explorer-files {
+			grid-template-columns: repeat(3, minmax(0, 1fr));
+		}
+	}
+
+	@media (max-width: 699px), (pointer: coarse) {
+		.scrollable-content:not([hidden]) {
+			max-block-size: none;
+			overflow: visible;
+			overscroll-behavior-y: auto;
+		}
+
+		.nano-actions {
+			gap: 0.125rem;
+			padding: 0 0.25rem;
+		}
+
+		.nano-actions button {
+			justify-content: center;
+			justify-self: stretch;
+			min-block-size: 2.75rem;
+			font-size: 0.875rem;
+		}
+
+		.nano-dialog {
+			inline-size: min(26rem, calc(100% - 1.5rem));
+			max-block-size: calc(100dvh - 1.5rem);
+			overflow: auto;
+		}
+
+		.nano-dialog :is(input, button) {
+			min-block-size: 2.75rem;
+		}
+	}
+
+	@media (min-width: 700px) and (pointer: coarse) {
+		.explorer-heading,
+		.explorer-files button {
+			min-block-size: 2.5rem;
+		}
+	}
+
+	@media (max-width: 699px) and (min-height: 31rem), (min-width: 700px) and (pointer: coarse) {
+		.portfolio-window.is-maximized {
+			block-size: calc(100dvh - 1rem);
+		}
+
+		.portfolio-window.is-maximized .portfolio-workspace {
+			min-block-size: 0;
+			grid-template-rows: var(--workspace-rows, minmax(0, 1fr));
+		}
+
+		.portfolio-window.is-maximized :is(.portfolio-explorer, .nano-viewer) {
+			min-block-size: 0;
+		}
+
+		.portfolio-window.is-maximized .portfolio-explorer {
+			overflow-y: auto;
+		}
+
+		.portfolio-window.is-maximized .nano-content:not([hidden]) {
+			display: block;
+			min-block-size: 0;
+			min-height: 0;
+			max-block-size: none;
+			overflow-y: auto;
+			overscroll-behavior-y: contain;
+			scrollbar-gutter: auto;
+		}
+	}
+
 
 	@media (max-width: 300px) {
 		.explorer-files {
@@ -1087,7 +1201,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 			return;
 		}
 
-		const scrollable = viewer.querySelector<HTMLElement>('.scrollable-content:not([hidden])');
+		const scrollable = viewer.querySelector<HTMLElement>('.nano-content:not([hidden])');
 		const insideScrollable = event.target instanceof Node && scrollable?.contains(event.target);
 		const unit = event.deltaMode === WheelEvent.DOM_DELTA_LINE ? 16
 			: event.deltaMode === WheelEvent.DOM_DELTA_PAGE ? (scrollable?.clientHeight ?? window.innerHeight) : 1;
@@ -1125,7 +1239,7 @@ const cvUrl = import.meta.env.BASE_URL.replace(/\/$/, '') + '/cv-javier-garzas-c
 		switchedDuringGesture = true;
 		nextButton.click();
 
-		const nextScrollable = viewer.querySelector<HTMLElement>('.scrollable-content:not([hidden])');
+		const nextScrollable = viewer.querySelector<HTMLElement>('.nano-content:not([hidden])');
 		if (nextScrollable) {
 			nextScrollable.scrollTop = direction > 0 ? 0 : nextScrollable.scrollHeight;
 		}
